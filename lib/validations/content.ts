@@ -11,6 +11,8 @@ export const profileSchema = z.object({
   handle: z.string().min(1, "Handle is required"),
   role: z.string().min(1, "Role is required"),
   tagline: z.string().min(1, "Tagline is required"),
+  portraitUrl: z.string().optional(),
+  portraitAlt: z.string().optional(),
   aboutMe: z.array(z.string()).default([]),
   resumeUrl: z.string().optional(),
   socials: z.array(socialLinkSchema).default([]),
@@ -37,10 +39,18 @@ export const techStackItemSchema = z.object({
   category: z.string().optional(),
 });
 
+export const projectFocusAreaSchema = z.object({
+  label: z.string().min(1),
+  summary: z.string().min(1),
+});
+
 export const projectsIntroSchema = z.object({
+  eyebrow: z.string().optional(),
   headline: z.string().default("All Projects"),
   explanation: z.string().default(""),
+  secondaryDetails: z.string().optional(),
   categoryOrder: z.array(z.string()).default([]),
+  focusAreas: z.array(projectFocusAreaSchema).optional(),
 });
 
 export const projectImageSchema = z.object({

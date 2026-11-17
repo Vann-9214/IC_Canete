@@ -212,14 +212,15 @@ Fonts are loaded in `app/layout.tsx` using `next/font/google`:
 +--------------------------------------------------------------------------------------------------+
 | [ICCañete]                                    [About] [Projects] [Tech Stack] [Contact] [All ->] |
 +--------------------------------------------------------------------------------------------------+
-|                                                                                                  |
-|  IVAN CAÑETE                                                                                     |
-|  Software Engineer · Game Developer · Hardware Builder                                           |
-|  I build resilient web systems, interactive game mechanics, and physical computing prototypes    |
-|  that bridge code and hardware.                                                                  |
-|                                                                                                  |
-|  [GitHub Icon] [LinkedIn Icon]   [ Download CV (PDF) ]                                           |
-|                                                                                                  |
+|                                                                 +------------------------------+  |
+|  [ICCañete]                                                    | +--------------------------+ |  |
+|  IVAN CAÑETE                                                   | |                          | |  |
+|  Software Engineer · Game Developer · Hardware Builder         | |                          | |  |
+|  I build resilient web systems, interactive game mechanics,    | |         ( User )         | |  |
+|  and physical computing prototypes that bridge code & hardware.| |                          | |  |
+|                                                                | |                          | |  |
+|  [GitHub Icon] [LinkedIn Icon]   [ Download CV (PDF) ]         | +--------------------------+ |  |
+|                                                                +------------------------------+  |
 +--------------------------------------------------------------------------------------------------+
 |  01 / ABOUT ME & JOURNEY                                                                         |
 |  +-----------------------------------+  +-----------------------------------------------------+  |
@@ -282,6 +283,11 @@ Fonts are loaded in `app/layout.tsx` using `next/font/google`:
 +----------------------------------------+
 | [ICCañete]                      [Menu] |
 +----------------------------------------+
+| +------------------+                   |
+| | +--------------+ |                   |
+| | |   ( User )   | |                   |
+| | +--------------+ |                   |
+| +------------------+                   |
 | IVAN CAÑETE                            |
 | Software · Game Dev · Hardware         |
 | Short tagline text wraps cleanly...    |
@@ -323,35 +329,43 @@ Fonts are loaded in `app/layout.tsx` using `next/font/google`:
 
 ### 3.2 Page 2: All Projects Page (`/projects`)
 
-#### Desktop Wireframe (`>= 1024px`)
+#### Desktop Wireframe — Projects Overview (`/projects`, `>= 1024px`)
 
 ```text
 +--------------------------------------------------------------------------------------------------+
-| [ICCañete]                                    [About] [Projects] [Tech Stack] [Contact] [All ->] |
+| [ICCañete] | [<- Home]                            [Projects*] [Software] [Hardware] [Game Dev]   |
 +--------------------------------------------------------------------------------------------------+
+|  ENGINEERING & CREATIVE ARCHIVE   [3 builds · 3 domains]                                         |
 |  ALL PROJECTS                                                                                    |
-|  Browse my work across software engineering, game development, and hardware prototyping.         |
-|  Use the category tabs below to switch domains—each category highlights its flagship build.      |
+|  Browse my work across software engineering, hardware prototyping, and game development...       |
+|  Start with the highlighted flagship builds below, or switch directly to a domain above.         |
 |                                                                                                  |
 |  +--------------------------------------------------------------------------------------------+  |
-|  | FEATURED IN SOFTWARE (Projects Hero Spotlight Card — Clickable -> /projects/[slug])        |  |
-|  | +------------------------------------------+  +-----------------------------------------+  |  |
-|  | |                                          |  | [Software]  [★ Featured in Category]    |  |  |
-|  | |      16:9 Main Project Picture           |  |                                         |  |  |
-|  | |      (or Geometric Placeholder)          |  | Sentinel Telemetry & Incident Console   |  |  |
-|  | |                                          |  |                                         |  |  |
-|  | |                                          |  | High-density web observability          |  |  |
-|  | |                                          |  | dashboard for monitoring distributed... |  |  |
-|  | |                                          |  |                                         |  |  |
-|  | |                                          |  | Open Project Details ->                 |  |  |
-|  | +------------------------------------------+  +-----------------------------------------+  |  |
+|  | [Software]                    | [Hardware]                    | [Game Dev]                 |  |
+|  | Web systems & observability   | Embedded firmware & telemetry | Custom shader pipelines &  |  |
+|  | tools...                      | systems...                    | physics...                 |  |
 |  +--------------------------------------------------------------------------------------------+  |
 |                                                                                                  |
-|  CATEGORY TABS (Hidden if <= 1 populated category)                                               |
-|  [ ● Software (2) ]   [ ○ Game Dev (1) ]   [ ○ Hardware (1) ]                                    |
+|  HIGHLIGHTED PROJECTS (1 flagship card per populated domain; 3-column uniform grid)              |
+|  +------------------------------+ +------------------------------+ +---------------------------+ |
+|  | [16:9 Image / Placeholder]   | | [16:9 Image / Placeholder]   | | [16:9 Image / Placeholder]| |
+|  | [Software]                   | | [Hardware]                   | | [Game Dev]                | |
+|  | Sentinel Telemetry Console   | | Autonomous Rover Telemetry   | | Neon Drift Shader Engine  | |
+|  | 3-line clamped summary...    | | 3-line clamped summary...    | | 3-line clamped summary... | |
+|  +------------------------------+ +------------------------------+ +---------------------------+ |
++--------------------------------------------------------------------------------------------------+
+```
+
+#### Desktop Wireframe — Category View (`/projects?category=Software`, No Hero Spotlight)
+
+```text
++--------------------------------------------------------------------------------------------------+
+| [ICCañete] | [<- Home]                            [Projects] [Software*] [Hardware] [Game Dev]   |
++--------------------------------------------------------------------------------------------------+
+|  [Software]  2 projects                                                                          |
+|  SOFTWARE PROJECTS                                                                               |
 |  ----------------------------------------------------------------------------------------------  |
 |                                                                                                  |
-|  PROJECTS IN SOFTWARE (3-column uniform grid)                                                    |
 |  +------------------------------+ +------------------------------+ +---------------------------+ |
 |  | [16:9 Image / Placeholder]   | | [16:9 Image / Placeholder]   | |                           | |
 |  | [Software]                   | | [Software]                   | |                           | |
@@ -372,14 +386,13 @@ Fonts are loaded in `app/layout.tsx` using `next/font/google`:
 |                                        |
 | +------------------------------------+ |
 | | [16:9 Best Project Image]          | |
-| | [Software] [★ Best in Category]    | |
+| | [Software] [★ Featured in Category]| |
 | | Sentinel Telemetry Console         | |
 | | Short description...               | |
 | | Open Project Details ->            | |
 | +------------------------------------+ |
 |                                        |
-| [● Software] [○ Game Dev] [○ Hardware] |
-|                                        |
+| HIGHLIGHTED PROJECTS                   |
 | +------------------------------------+ |
 | | [16:9 Card Image]                  | |
 | | [Software]                         | |
@@ -453,17 +466,24 @@ Fonts are loaded in `app/layout.tsx` using `next/font/google`:
 Every component below has explicit visual and functional rules for all states so implementation requires zero guesswork.
 
 ### 4.1 `Navbar` (`components/layout/navbar.tsx`)
-- **Structure**: Sticky header (`h-16`) with brand link (`ICCañete` → `/`) on the left, desktop navigation links (`About` → `/#about`, `Projects` → `/#projects`, `Tech Stack` → `/#tech-stack`, `Contact` → `/#contact`, and `All Projects` pill button → `/projects`) on the right, and a mobile hamburger button (`< 768px`, `min-h-11 min-w-11` / `44x44px`).
+- **Props**: `{ projectCategories?: string[] }` (passed from `RootLayout` using `getCategoriesWithProjects()`).
+- **Structure**: Sticky header (`h-16`) that adapts by route inside a `<Suspense>` boundary:
+  - **Home / non-project routes (`/`)**: Brand link (`ICCañete` → `/`) on the left, desktop navigation links (`About` → `/#about`, `Projects` → `/#projects`, `Tech Stack` → `/#tech-stack`, `Contact` → `/#contact`, and `All Projects →` pill button → `/projects`) on the right.
+  - **Projects routes (`/projects`, `/projects/[slug]`)**: Brand link (`ICCañete` → `/`) + subtle `← Home` link (`/`), and desktop Projects navigation links (`Projects` → `/projects`, followed by each populated category such as `Software`, `Hardware`, `Game Dev` → `/projects?category=<Category>`).
+  - **Mobile (`< 768px`)**: Hamburger button (`min-h-11 min-w-11` / `44x44px`) toggling the dropdown drawer for the active route's link set.
 - **States**:
-  - `default`: `text-text-secondary` on nav links; `bg-muted text-text-primary border border-border-subtle` on `All Projects` pill.
-  - `hover`: Nav links transition to `text-text-primary`; `All Projects` pill transitions to `border-border-strong bg-surface-hover`.
+  - `default`: `text-text-secondary` on nav links; `bg-muted text-text-primary border border-border-subtle` on `All Projects →` pill.
+  - `active (Projects routes)`: Current tab (`Projects` or matching category via `?category=` / `?from=`) sets `aria-current="page"` and `bg-accent-primary text-accent-on-primary`.
+  - `hover`: Nav links transition to `text-text-primary`; inactive Projects pills transition to `bg-surface-hover`.
   - `focus-visible`: `focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring`.
   - `active (mobile menu open)`: Mobile button toggles `aria-expanded="true"`, rendering a full-width dropdown drawer below the header (`bg-surface border-b border-border-subtle p-4 flex flex-col gap-2`); clicking any link or pressing `Escape` closes the drawer.
 
-### 4.2 `HeroSection` (`components/home/hero-section.tsx`)
+### 4.2 `HeroSection` (`components/home/hero-section.tsx`) & `HeroPortrait` (`components/home/hero-portrait.tsx`)
 - **Props**: `{ profile: ProfileData }`.
-- **Structure**: Displays `profile.handle` monospace eyebrow badge, `profile.name` (`h1`), `profile.role` subtitle, `profile.tagline` (`max-w-[62ch]`), and an action row (`flex flex-wrap items-center gap-3`) containing configured social icon buttons (`44x44px` each, `target="_blank" rel="noopener noreferrer"`) beside the `Download CV` button.
+- **Structure**: 12-column responsive Hero grid (`grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center`). Left column (`md:col-span-7 lg:col-span-8`) displays `profile.handle` monospace eyebrow badge, `profile.name` (`h1`), `profile.role` subtitle, `profile.tagline` (`max-w-[62ch]`), and an action row (`flex flex-wrap items-center gap-3`) containing configured social icon buttons (`44x44px` each, `target="_blank" rel="noopener noreferrer"`) beside the `Download CV` button. Right column (`order-first md:order-last md:col-span-5 lg:col-span-4 flex justify-start md:justify-end`) renders `HeroPortrait` inside a concentric `rounded-[20px]` surface frame (`bg-surface border border-border-subtle p-3 shadow-card`) with an `aspect-[4/5]` `rounded-lg` inner portrait window.
 - **States**:
+  - `portrait placeholder (!hasPortraitFile || !portraitUrl || onError)`: Renders a clean, text-free theme-aware placeholder (`bg-muted` with `var(--border-subtle)` gridlines and a centered `User` silhouette inside a circular surface frame).
+  - `portrait image (hasPortraitFile && portraitUrl)`: Renders `<img className="w-full h-full object-cover" />` with `onError` fallback back to the placeholder.
   - `default (resume available, hasResumeFile === true)`: `Download CV` renders as `<a href={profile.resumeUrl} download>` styled with `bg-accent-primary text-accent-on-primary px-5 min-h-11 rounded-[10px] font-medium inline-flex items-center gap-2`.
   - `hover / active`: `hover:bg-accent-primary-hover active:scale-[0.96] transition-all duration-150`.
   - `missing resume (hasResumeFile === false)`: Clicking `Download CV` (rendered as `<button type="button">`) does NOT navigate; instead it toggles an inline status pill (`role="status" aria-live="polite"`) right beside the button reading `"Resume not available right now."` styled with `bg-status-error-bg text-status-error-text border border-border-subtle px-3 py-1.5 rounded-lg text-sm`.
@@ -498,13 +518,13 @@ Every component below has explicit visual and functional rules for all states so
   - `icon load error or empty icon`: `onError` handler sets local `iconError = true` and hides the `<img>`, rendering `item.name` cleanly by itself (`FR-009`).
   - `empty list (items.length === 0)`: Returns `null` (entire `#tech-stack` section is hidden, `FR-009`).
 
-### 4.7 `ProjectsBrowser` (`components/projects/projects-browser.tsx`), `ProjectsHero` (`components/projects/projects-hero.tsx`), and `CategoryTabs` (`components/projects/category-tabs.tsx`)
+### 4.7 `ProjectsBrowser` (`components/projects/projects-browser.tsx`) and `ProjectsHero` (`components/projects/projects-hero.tsx`)
 - **Props**: `{ intro: ProjectsIntro; categories: { category: string; bestProject: Project; projects: Project[] }[]; initialCategory?: string }`.
 - **States**:
-  - `zero projects overall (`categories.length === 0`)`: Renders the page heading and an empty-state panel (`bg-surface border border-border-subtle rounded-2xl p-12 text-center`) displaying `"Projects coming soon"` (`FR-011`).
-  - `single populated category (`categories.length === 1`)`: Renders `ProjectsHero` and `ProjectCard` grid for that category, and hides `CategoryTabs` completely (`FR-011`).
-  - `multiple categories (`categories.length > 1`)`: Renders accessible `role="tablist"` with buttons (`role="tab"`, `aria-selected`, `min-h-11 px-4 rounded-[10px] font-mono text-sm`). Active tab uses `bg-accent-primary text-accent-on-primary`; inactive tabs use `bg-surface text-text-secondary border border-border-subtle hover:border-border-strong hover:text-text-primary`.
-  - `empty intro explanation (`!intro.explanation`)`: `ProjectsHero` omits the intro paragraph and renders only the `bestProject` spotlight card (`FR-010`).
+  - `zero projects overall (`categories.length === 0`)`: Renders the page heading and an empty-state panel (`bg-surface border border-border-subtle rounded-2xl p-12 text-center`) displaying `"Projects coming soon"`.
+  - `Projects overview (default /projects with no matching category query)`: Renders an informative `ProjectsHero` (eyebrow, live build/domain count pill, `All Projects` `h1`, primary explanation, secondary guidance, and a 3-column domain focus summary strip—without a duplicate spotlight project card) followed immediately by the `Highlighted Projects` 3-column grid displaying one flagship card (`bestProject`) per populated category, without a bottom `CategoryTabs` row.
+  - `category view (/projects?category=<Category>)`: Omits `ProjectsHero` and `Highlighted Projects`, rendering a focused category header (`CategoryBadge`, project count, `<Category> Projects` `h1`) above the 3-column `ProjectCard` grid for that category (passing `fromCategory` so detail back links restore `/projects?category=<Category>`).
+  - `empty intro explanation (`!intro.explanation`)`: `ProjectsHero` omits the intro paragraph cleanly while keeping the heading and any configured metadata.
 
 ### 4.8 `ProjectCard` (`components/projects/project-card.tsx`)
 - **Props**: `{ project: Project; fromCategory?: string }`.

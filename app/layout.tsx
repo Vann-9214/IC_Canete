@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { getProfile } from "@/lib/content";
+import { getProfile, getCategoriesWithProjects } from "@/lib/content";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,13 +42,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const projectCategories = getCategoriesWithProjects().map((c) => c.category);
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-canvas text-text-primary font-sans antialiased selection:bg-accent-primary selection:text-accent-on-primary">
-        <Navbar />
+        <Navbar projectCategories={projectCategories} />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

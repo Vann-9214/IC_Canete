@@ -4,25 +4,33 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutTimeline } from "@/components/home/about-timeline";
 import { ProjectsBrowser } from "@/components/projects/projects-browser";
+import { Navbar } from "@/components/layout/navbar";
 import { ContactForm } from "@/components/home/contact-form";
 import type { ProfileData, TimelineEntry, CategoryWithProjects, ProjectsIntro } from "@/lib/types";
 
+let mockPathname = "/";
+let mockSearchParams = new URLSearchParams();
+
 // Mock next/navigation
 vi.mock("next/navigation", () => ({
-  useSearchParams: () => new URLSearchParams(),
+  usePathname: () => mockPathname,
+  useSearchParams: () => mockSearchParams,
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 
 describe("Component Tests & Edge-Case Fallbacks", () => {
-  describe("HeroSection (Download CV fallback)", () => {
+  describe("HeroSection (Download CV fallback & Portrait frame)", () => {
     const baseProfile: ProfileData = {
       name: "Ivan Cañete",
       handle: "ICCañete",
       role: "Software Engineer",
       tagline: "Building cool things",
+      portraitUrl: "",
+      portraitAlt: "Portrait of Ivan Cañete",
       aboutMe: ["Paragraph 1"],
       resumeUrl: "/resume.pdf",
       hasResumeFile: true,
+      hasPortraitFile: false,
       socials: [{ platform: "github", label: "GitHub", url: "https://github.com/ic-canete" }],
     };
 
@@ -50,6 +58,32 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
       fireEvent.click(downloadBtn);
       const statusPill = screen.getByRole("status");
       expect(statusPill).toHaveTextContent("Resume not available right now.");
+    });
+
+    it("renders the placeholder portrait frame without text overlays when hasPortraitFile is false", () => {
+      render(<HeroSection profile={baseProfile} />);
+      const placeholder = screen.getByRole("img", { name: "Portrait of Ivan Cañete" });
+      expect(placeholder).toBeInTheDocument();
+      expect(placeholder).toHaveTextContent("");
+    });
+
+    it("renders the configured portrait image when hasPortraitFile is true and falls back on error", () => {
+      const profileWithPortrait: ProfileData = {
+        ...baseProfile,
+        portraitUrl: "/images/portrait.jpg",
+        hasPortraitFile: true,
+      };
+
+      render(<HeroSection profile={profileWithPortrait} />);
+      const img = screen.getByRole("img", { name: "Portrait of Ivan Cañete" });
+      expect(img.tagName).toBe("IMG");
+      expect(img).toHaveAttribute("src", "/images/portrait.jpg");
+
+      // Simulate runtime load error -> falls back to clean placeholder
+      fireEvent.error(img);
+      const fallback = screen.getByRole("img", { name: "Portrait of Ivan Cañete" });
+      expect(fallback.tagName).toBe("DIV");
+      expect(fallback).toHaveTextContent("");
     });
   });
 
@@ -98,14 +132,61 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
     });
   });
 
-  describe("ProjectsBrowser & CategoryTabs", () => {
+  describe("Navbar (Route-aware Home vs Projects navigation)", () => {
+    beforeEach(() => {
+      mockPathname = "/";
+      mockSearchParams = new URLSearchParams();
+    });
+
+    it("renders Home links on '/'", () => {
+      render(<Navbar projectCategories={["Software", "Hardware", "Game Dev"]} />);
+      expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/#about");
+      expect(screen.getByRole("link", { name: "All Projects →" })).toHaveAttribute("href", "/projects");
+      expect(screen.queryByRole("link", { name: "Hardware" })).not.toBeInTheDocument();
+    });
+
+    it("switches to Home, Projects, Software, Hardware, and Game Dev on '/projects'", () => {
+      mockPathname = "/projects";
+      render(<Navbar projectCategories={["Software", "Hardware", "Game Dev"]} />);
+
+      expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+      expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("aria-current", "page");
+      expect(screen.getByRole("link", { name: "Software" })).toHaveAttribute("href", "/projects?category=Software");
+      expect(screen.getByRole("link", { name: "Hardware" })).toHaveAttribute("href", "/projects?category=Hardware");
+      expect(screen.getByRole("link", { name: "Game Dev" })).toHaveAttribute("href", "/projects?category=Game%20Dev");
+      expect(screen.queryByRole("link", { name: "About" })).not.toBeInTheDocument();
+    });
+
+    it("highlights the active category on '/projects?category=Hardware'", () => {
+      mockPathname = "/projects";
+      mockSearchParams = new URLSearchParams("category=Hardware");
+      render(<Navbar projectCategories={["Software", "Hardware", "Game Dev"]} />);
+
+      expect(screen.getByRole("link", { name: "Hardware" })).toHaveAttribute("aria-current", "page");
+      expect(screen.getByRole("link", { name: "Projects" })).not.toHaveAttribute("aria-current");
+    });
+  });
+
+  describe("ProjectsBrowser (Overview Hero + Flagship Cards vs Focused Category View)", () => {
+    beforeEach(() => {
+      mockPathname = "/projects";
+      mockSearchParams = new URLSearchParams();
+    });
+
     const sampleIntro: ProjectsIntro = {
+      eyebrow: "Engineering & Creative Archive",
       headline: "All Projects",
-      explanation: "Browse my work",
-      categoryOrder: ["Software", "Game Dev"],
+      explanation: "Browse my work across disciplines.",
+      secondaryDetails: "Pick a domain above or start with the highlighted builds below.",
+      categoryOrder: ["Software", "Hardware", "Game Dev"],
+      focusAreas: [
+        { label: "Software", summary: "Web systems and observability tools." },
+        { label: "Hardware", summary: "Embedded firmware and robotics." },
+        { label: "Game Dev", summary: "Shaders and real-time rendering." },
+      ],
     };
 
-    const singleCategory: CategoryWithProjects[] = [
+    const multiCategories: CategoryWithProjects[] = [
       {
         category: "Software",
         bestProject: {
@@ -113,6 +194,8 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
           title: "Sentinel",
           shortDescription: "Observability tool",
           category: "Software",
+          isFeatured: true,
+          isBestInCategory: true,
           images: [],
           links: [],
           downloads: [],
@@ -123,6 +206,71 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
             title: "Sentinel",
             shortDescription: "Observability tool",
             category: "Software",
+            isFeatured: true,
+            isBestInCategory: true,
+            images: [],
+            links: [],
+            downloads: [],
+          },
+          {
+            slug: "edge-router",
+            title: "Edge Cache Router",
+            shortDescription: "Fast proxy",
+            category: "Software",
+            images: [],
+            links: [],
+            downloads: [],
+          },
+        ],
+      },
+      {
+        category: "Hardware",
+        bestProject: {
+          slug: "rover",
+          title: "Autonomous Rover",
+          shortDescription: "Robotics platform",
+          category: "Hardware",
+          isFeatured: true,
+          isBestInCategory: true,
+          images: [],
+          links: [],
+          downloads: [],
+        },
+        projects: [
+          {
+            slug: "rover",
+            title: "Autonomous Rover",
+            shortDescription: "Robotics platform",
+            category: "Hardware",
+            isFeatured: true,
+            isBestInCategory: true,
+            images: [],
+            links: [],
+            downloads: [],
+          },
+        ],
+      },
+      {
+        category: "Game Dev",
+        bestProject: {
+          slug: "neon-drift",
+          title: "Neon Drift",
+          shortDescription: "Shader game",
+          category: "Game Dev",
+          isFeatured: true,
+          isBestInCategory: true,
+          images: [],
+          links: [],
+          downloads: [],
+        },
+        projects: [
+          {
+            slug: "neon-drift",
+            title: "Neon Drift",
+            shortDescription: "Shader game",
+            category: "Game Dev",
+            isFeatured: true,
+            isBestInCategory: true,
             images: [],
             links: [],
             downloads: [],
@@ -131,51 +279,36 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
       },
     ];
 
-    it("hides CategoryTabs completely when only 1 category exists (FR-011)", () => {
-      render(<ProjectsBrowser intro={sampleIntro} categories={singleCategory} />);
-      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
-      expect(screen.getAllByText("Sentinel").length).toBeGreaterThan(0);
-    });
-
-    it("renders CategoryTabs when multiple categories exist and switches active category (FR-011, FR-012)", () => {
-      const multiCategories: CategoryWithProjects[] = [
-        ...singleCategory,
-        {
-          category: "Game Dev",
-          bestProject: {
-            slug: "neon-drift",
-            title: "Neon Drift",
-            shortDescription: "Shader game",
-            category: "Game Dev",
-            images: [],
-            links: [],
-            downloads: [],
-          },
-          projects: [
-            {
-              slug: "neon-drift",
-              title: "Neon Drift",
-              shortDescription: "Shader game",
-              category: "Game Dev",
-              images: [],
-              links: [],
-              downloads: [],
-            },
-          ],
-        },
-      ];
-
+    it("renders informative ProjectsHero without spotlight card and one highlighted card per category without bottom CategoryTabs", () => {
       render(<ProjectsBrowser intro={sampleIntro} categories={multiCategories} />);
-      const tablist = screen.getByRole("tablist");
-      expect(tablist).toBeInTheDocument();
 
-      const gameDevTab = screen.getByRole("tab", { name: /game dev/i });
-      fireEvent.click(gameDevTab);
-
-      expect(gameDevTab).toHaveAttribute("aria-selected", "true");
+      expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+      expect(screen.queryByText("Featured in Category")).not.toBeInTheDocument();
+      expect(screen.queryByText("Open Project Details")).not.toBeInTheDocument();
+      expect(screen.getByText("4 builds · 3 domains")).toBeInTheDocument();
+      expect(screen.getByText("Web systems and observability tools.")).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Highlighted Projects" })).toBeInTheDocument();
+      // 1 flagship card per category (Edge Cache Router is excluded from overview)
+      expect(screen.getByText("Sentinel")).toBeInTheDocument();
+      expect(screen.getByText("Autonomous Rover")).toBeInTheDocument();
+      expect(screen.getByText("Neon Drift")).toBeInTheDocument();
+      expect(screen.queryByText("Edge Cache Router")).not.toBeInTheDocument();
     });
 
-    it("renders empty state 'Projects coming soon' when categories array is empty (FR-011)", () => {
+    it("renders focused category projects without the hero section or highlights when category is selected", () => {
+      mockSearchParams = new URLSearchParams("category=Software");
+      render(<ProjectsBrowser intro={sampleIntro} categories={multiCategories} />);
+
+      expect(screen.queryByText("Featured in Category")).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "All Projects" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name: "Highlighted Projects" })).not.toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Software Projects" })).toBeInTheDocument();
+      expect(screen.getByText("Sentinel")).toBeInTheDocument();
+      expect(screen.getByText("Edge Cache Router")).toBeInTheDocument();
+      expect(screen.queryByText("Autonomous Rover")).not.toBeInTheDocument();
+    });
+
+    it("renders empty state 'Projects coming soon' when categories array is empty", () => {
       render(<ProjectsBrowser intro={sampleIntro} categories={[]} />);
       expect(screen.getByText(/projects coming soon/i)).toBeInTheDocument();
     });

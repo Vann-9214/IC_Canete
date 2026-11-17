@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Download, ExternalLink, Mail } from "lucide-react";
 import type { ProfileData, SocialLink } from "@/lib/types";
+import { HeroPortrait } from "@/components/home/hero-portrait";
 
 interface HeroSectionProps {
   profile: ProfileData;
@@ -59,83 +60,97 @@ export function HeroSection({ profile }: HeroSectionProps) {
     (s) => typeof s.url === "string" && s.url.trim().length > 0
   );
 
+  const portraitAlt =
+    profile.portraitAlt?.trim() || `Portrait of ${profile.name}`;
+
   return (
-    <section id="hero" className="scroll-mt-20 py-14 md:py-24">
+    <section id="hero" className="scroll-mt-20 py-12 md:py-20">
       <div className="mx-auto max-w-[1120px] px-4 sm:px-6 md:px-8">
-        <div className="flex flex-col items-start gap-4">
-          {/* Monospace Eyebrow Pill */}
-          {profile.handle && (
-            <span className="inline-flex items-center rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums bg-muted text-text-secondary border border-border-subtle">
-              {profile.handle}
-            </span>
-          )}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+          <div className="md:col-span-7 lg:col-span-8 flex flex-col items-start gap-4">
+            {/* Monospace Eyebrow Pill */}
+            {profile.handle && (
+              <span className="inline-flex items-center rounded-full px-3 py-1 font-mono text-xs font-medium tabular-nums bg-muted text-text-secondary border border-border-subtle">
+                {profile.handle}
+              </span>
+            )}
 
-          {/* Display Hero Title */}
-          <h1 className="font-sans text-4xl md:text-5xl font-bold tracking-tight text-balance text-text-primary uppercase">
-            {profile.name}
-          </h1>
+            {/* Display Hero Title */}
+            <h1 className="font-sans text-4xl md:text-5xl font-bold tracking-tight text-balance text-text-primary uppercase">
+              {profile.name}
+            </h1>
 
-          {/* Role Subtitle */}
-          {profile.role && (
-            <p className="font-sans text-lg md:text-xl font-medium text-text-secondary text-balance">
-              {profile.role}
-            </p>
-          )}
+            {/* Role Subtitle */}
+            {profile.role && (
+              <p className="font-sans text-lg md:text-xl font-medium text-text-secondary text-balance">
+                {profile.role}
+              </p>
+            )}
 
-          {/* Tagline */}
-          {profile.tagline && (
-            <p className="max-w-[62ch] font-sans text-base md:text-lg leading-relaxed text-pretty text-text-secondary">
-              {profile.tagline}
-            </p>
-          )}
+            {/* Tagline */}
+            {profile.tagline && (
+              <p className="max-w-[62ch] font-sans text-base md:text-lg leading-relaxed text-pretty text-text-secondary">
+                {profile.tagline}
+              </p>
+            )}
 
-          {/* Action Row */}
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            {/* Social Buttons (min 44x44px for WCAG 2.1 AA) */}
-            {validSocials.map((social) => (
-              <a
-                key={social.label}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="min-h-11 min-w-11 px-3 rounded-[10px] bg-surface text-text-secondary border border-border-subtle hover:text-text-primary hover:border-border-strong hover:bg-surface-hover active:scale-[0.96] transition-all duration-150 inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-              >
-                <SocialIcon platform={social.platform} />
-              </a>
-            ))}
+            {/* Action Row */}
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              {/* Social Buttons (min 44x44px for WCAG 2.1 AA) */}
+              {validSocials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="min-h-11 min-w-11 px-3 rounded-[10px] bg-surface text-text-secondary border border-border-subtle hover:text-text-primary hover:border-border-strong hover:bg-surface-hover active:scale-[0.96] transition-all duration-150 inline-flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                >
+                  <SocialIcon platform={social.platform} />
+                </a>
+              ))}
 
-            {/* Download CV Action */}
-            {profile.hasResumeFile && profile.resumeUrl ? (
-              <a
-                href={profile.resumeUrl}
-                download
-                className="min-h-11 px-5 rounded-[10px] bg-accent-primary text-accent-on-primary hover:bg-accent-primary-hover active:scale-[0.96] font-medium inline-flex items-center gap-2 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring text-sm md:text-base"
-              >
-                <Download size={18} aria-hidden="true" />
-                <span>Download CV</span>
-              </a>
-            ) : (
-              <div className="inline-flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowUnavailable((prev) => !prev)}
+              {/* Download CV Action */}
+              {profile.hasResumeFile && profile.resumeUrl ? (
+                <a
+                  href={profile.resumeUrl}
+                  download
                   className="min-h-11 px-5 rounded-[10px] bg-accent-primary text-accent-on-primary hover:bg-accent-primary-hover active:scale-[0.96] font-medium inline-flex items-center gap-2 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring text-sm md:text-base"
                 >
                   <Download size={18} aria-hidden="true" />
                   <span>Download CV</span>
-                </button>
-                {showUnavailable && (
-                  <span
-                    role="status"
-                    aria-live="polite"
-                    className="bg-status-error-bg text-status-error-text border border-border-subtle px-3 py-1.5 rounded-lg text-sm inline-flex items-center"
+                </a>
+              ) : (
+                <div className="inline-flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowUnavailable((prev) => !prev)}
+                    className="min-h-11 px-5 rounded-[10px] bg-accent-primary text-accent-on-primary hover:bg-accent-primary-hover active:scale-[0.96] font-medium inline-flex items-center gap-2 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring text-sm md:text-base"
                   >
-                    Resume not available right now.
-                  </span>
-                )}
-              </div>
-            )}
+                    <Download size={18} aria-hidden="true" />
+                    <span>Download CV</span>
+                  </button>
+                  {showUnavailable && (
+                    <span
+                      role="status"
+                      aria-live="polite"
+                      className="bg-status-error-bg text-status-error-text border border-border-subtle px-3 py-1.5 rounded-lg text-sm inline-flex items-center"
+                    >
+                      Resume not available right now.
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Profile Frame (above name on mobile) */}
+          <div className="order-first md:order-last md:col-span-5 lg:col-span-4 flex justify-start md:justify-end">
+            <HeroPortrait
+              src={profile.portraitUrl}
+              alt={portraitAlt}
+              hasPortraitFile={profile.hasPortraitFile}
+            />
           </div>
         </div>
       </div>

@@ -36,6 +36,14 @@ describe("Content Loader (lib/content.ts)", () => {
         expect(profile.hasResumeFile).toBe(true);
       }
     });
+
+    it("verifies portrait file presence on disk and sets hasPortraitFile boolean", () => {
+      const profile = getProfile();
+      expect(typeof profile.hasPortraitFile).toBe("boolean");
+      if (!profile.portraitUrl || profile.portraitUrl.trim().length === 0) {
+        expect(profile.hasPortraitFile).toBe(false);
+      }
+    });
   });
 
   describe("getTimeline()", () => {

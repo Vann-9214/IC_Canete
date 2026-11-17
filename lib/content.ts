@@ -21,6 +21,23 @@ import {
 const CONTENT_DIR = path.join(process.cwd(), "content");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
+function hasPublicAsset(assetUrl?: string): boolean {
+  if (!assetUrl || assetUrl.trim().length === 0) {
+    return false;
+  }
+
+  const relativePath = assetUrl.trim().replace(/^\/+/, "");
+  const publicRoot = path.resolve(PUBLIC_DIR);
+  const resolvedPath = path.resolve(publicRoot, relativePath);
+
+  // Reject paths that escape public/ via traversal segments.
+  if (!resolvedPath.startsWith(`${publicRoot}${path.sep}`)) {
+    return false;
+  }
+
+  return fs.existsSync(resolvedPath) && fs.statSync(resolvedPath).isFile();
+}
+
 export function getProfile(): ProfileData {
   const filePath = path.join(CONTENT_DIR, "profile.json");
   if (!fs.existsSync(filePath)) {
@@ -29,10 +46,13 @@ export function getProfile(): ProfileData {
       handle: "ICCañete",
       role: "Software Engineer",
       tagline: "",
+      portraitUrl: undefined,
+      portraitAlt: undefined,
       aboutMe: [],
       resumeUrl: undefined,
       socials: [],
       hasResumeFile: false,
+      hasPortraitFile: false,
     };
   }
 
@@ -43,17 +63,11 @@ export function getProfile(): ProfileData {
     (item) => typeof item.url === "string" && item.url.trim().length > 0
   );
 
-  let hasResumeFile = false;
-  if (parsed.resumeUrl && parsed.resumeUrl.trim().length > 0) {
-    const relativePath = parsed.resumeUrl.replace(/^\/+/, "");
-    const resumeDiskPath = path.join(PUBLIC_DIR, relativePath);
-    hasResumeFile = fs.existsSync(resumeDiskPath);
-  }
-
   return {
     ...parsed,
     socials,
-    hasResumeFile,
+    hasResumeFile: hasPublicAsset(parsed.resumeUrl),
+    hasPortraitFile: hasPublicAsset(parsed.portraitUrl),
   };
 }
 

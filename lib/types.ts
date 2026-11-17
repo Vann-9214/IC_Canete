@@ -9,6 +9,8 @@ export interface Profile {
   handle: string;
   role: string;
   tagline: string;
+  portraitUrl?: string;
+  portraitAlt?: string;
   aboutMe?: string[];
   resumeUrl?: string;
   socials?: SocialLink[];
@@ -16,6 +18,7 @@ export interface Profile {
 
 export interface ProfileData extends Profile {
   hasResumeFile: boolean;
+  hasPortraitFile: boolean;
 }
 
 export interface TimelineEntry {
@@ -35,10 +38,18 @@ export interface TechStackItem {
   category?: "Languages" | "Frameworks & Web" | "Game Dev" | "Hardware & Tools" | string;
 }
 
+export interface ProjectFocusArea {
+  label: string;
+  summary: string;
+}
+
 export interface ProjectsIntro {
+  eyebrow?: string;
   headline?: string;
   explanation?: string;
+  secondaryDetails?: string;
   categoryOrder?: string[];
+  focusAreas?: ProjectFocusArea[];
 }
 
 export interface ProjectImage {

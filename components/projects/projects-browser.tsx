@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import type { CategoryWithProjects, ProjectsIntro } from "@/lib/types";
+import { CategoryBadge } from "@/components/ui/category-badge";
 import { ProjectsHero } from "./projects-hero";
-import { CategoryTabs } from "./category-tabs";
 import { ProjectCard } from "./project-card";
 
 export interface ProjectsBrowserProps {
@@ -21,57 +21,18 @@ export function ProjectsBrowser({
   className = "",
 }: ProjectsBrowserProps) {
   const searchParams = useSearchParams();
-  const [userSelectedCategory, setUserSelectedCategory] = useState<string | null>(null);
-  const [isSwitching, setIsSwitching] = useState(false);
 
-  const resolveCategory = useCallback(
-    (catName?: string | null): string => {
-      if (!catName || categories.length === 0) {
-        return categories[0]?.category ?? "";
-      }
-      const match = categories.find(
-        (c) => c.category.toLowerCase() === catName.trim().toLowerCase()
-      );
-      return match ? match.category : categories[0].category;
-    },
-    [categories]
-  );
+  const categoryParam = searchParams?.get("category") ?? initialCategory ?? "";
 
-  // Clear manual tab override on browser history traversal (back/forward)
-  useEffect(() => {
-    const handlePopState = () => {
-      setUserSelectedCategory(null);
-    };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => {
-      window.removeEventListener("popstate", handlePopState);
-    };
-  }, []);
-
-  const activeCategory = useMemo(() => {
-    const param = searchParams?.get("category");
-    return resolveCategory(userSelectedCategory || param || initialCategory);
-  }, [userSelectedCategory, searchParams, initialCategory, resolveCategory]);
-
-  const handleSelectCategory = (category: string) => {
-    if (category === activeCategory) return;
-
-    setIsSwitching(true);
-    setUserSelectedCategory(category);
-
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("category", category);
-      window.history.replaceState({}, "", url.toString());
+  const selectedCategoryData = useMemo(() => {
+    const trimmed = categoryParam.trim().toLowerCase();
+    if (!trimmed || categories.length === 0) {
+      return null;
     }
-
-    const timer = setTimeout(() => {
-      setIsSwitching(false);
-    }, 150);
-
-    return () => clearTimeout(timer);
-  };
+    return (
+      categories.find((c) => c.category.toLowerCase() === trimmed) ?? null
+    );
+  }, [categoryParam, categories]);
 
   // Zero projects overall empty state
   if (categories.length === 0) {
@@ -92,72 +53,78 @@ export function ProjectsBrowser({
             Projects coming soon
           </p>
           <p className="font-sans text-sm text-text-secondary max-w-md mx-auto">
-            Check back later as new projects across Software, Game Dev, and Hardware are added.
+            Check back later as new projects across Software, Hardware, and Game Dev are added.
           </p>
         </div>
       </div>
     );
   }
 
-  const activeCategoryData =
-    categories.find((c) => c.category === activeCategory) || categories[0];
+  // Focused category view (no hero spotlight card)
+  if (selectedCategoryData) {
+    const projectCount = selectedCategoryData.projects.length;
+    return (
+      <div className={`space-y-10 ${className}`}>
+        <div className="space-y-3 border-b border-border-subtle pb-6">
+          <div className="flex flex-wrap items-center gap-3">
+            <CategoryBadge category={selectedCategoryData.category} />
+            <span className="font-mono text-xs text-text-muted tabular-nums">
+              {projectCount} {projectCount === 1 ? "project" : "projects"}
+            </span>
+          </div>
+          <h1 className="font-sans text-3xl md:text-4xl font-bold tracking-tight text-balance text-text-primary">
+            {selectedCategoryData.category} Projects
+          </h1>
+        </div>
 
-  const tabItems = categories.map((c) => ({
-    category: c.category,
-    projectCount: c.projects.length,
-  }));
-
-  const slugSafeId = encodeURIComponent(
-    activeCategoryData.category.toLowerCase().replace(/\s+/g, "-")
-  );
-
-  return (
-    <div className={`space-y-10 ${className}`}>
-      {/* Projects Hero Spotlight */}
-      <div
-        style={{
-          transitionDuration: "150ms",
-          transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
-          transitionProperty: "opacity, transform",
-        }}
-        className={isSwitching ? "opacity-60 translate-y-1" : "opacity-100 translate-y-0"}
-      >
-        <ProjectsHero
-          intro={intro}
-          bestProject={activeCategoryData.bestProject}
-          activeCategory={activeCategoryData.category}
-        />
-      </div>
-
-      {/* Category Tabs (hidden if <= 1 category) */}
-      <CategoryTabs
-        categories={tabItems}
-        selectedCategory={activeCategoryData.category}
-        onSelectCategory={handleSelectCategory}
-      />
-
-      {/* 3-Column Projects Grid */}
-      <div
-        id={`panel-${slugSafeId}`}
-        role="tabpanel"
-        aria-labelledby={`tab-${slugSafeId}`}
-        style={{
-          transitionDuration: "150ms",
-          transitionTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
-          transitionProperty: "opacity, transform",
-        }}
-        className={isSwitching ? "opacity-40 translate-y-1" : "opacity-100 translate-y-0"}
-      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {activeCategoryData.projects.map((project) => (
+          {selectedCategoryData.projects.map((project) => (
             <ProjectCard
               key={project.slug}
               project={project}
-              fromCategory={activeCategoryData.category}
+              fromCategory={selectedCategoryData.category}
             />
           ))}
         </div>
       </div>
+    );
+  }
+
+  // Projects overview tab: Editorial Hero + one highlighted flagship card per populated category
+  const totalProjects = categories.reduce(
+    (sum, group) => sum + group.projects.length,
+    0
+  );
+  const flagshipCards = categories.map((c) => c.bestProject);
+
+  return (
+    <div className={`space-y-12 ${className}`}>
+      <ProjectsHero
+        intro={intro}
+        totalProjects={totalProjects}
+        domainCount={categories.length}
+      />
+
+      <section aria-labelledby="highlighted-projects-heading" className="space-y-5">
+        <div className="flex items-baseline justify-between gap-4 border-b border-border-subtle pb-3">
+          <h2
+            id="highlighted-projects-heading"
+            className="font-sans text-xl md:text-2xl font-semibold tracking-tight text-text-primary"
+          >
+            Highlighted Projects
+          </h2>
+          <span className="font-mono text-xs text-text-muted tabular-nums">
+            {flagshipCards.length}{" "}
+            {flagshipCards.length === 1 ? "domain" : "domains"}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {flagshipCards.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

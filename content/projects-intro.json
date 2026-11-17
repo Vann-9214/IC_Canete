@@ -1,5 +1,21 @@
 {
+  "eyebrow": "Engineering & Creative Archive",
   "headline": "All Projects",
-  "explanation": "Browse my work across software engineering, game development, and hardware prototyping. Use the category tabs below to switch domains—each category highlights its flagship build at the top.",
-  "categoryOrder": ["Software", "Game Dev", "Hardware"]
+  "explanation": "Browse my work across software engineering, hardware prototyping, and game development. Each project write-up documents the system architecture, engineering trade-offs, live links, and downloadable technical notes.",
+  "secondaryDetails": "Start with the highlighted flagship builds below, or switch directly to Software, Hardware, or Game Dev in the navigation bar above.",
+  "categoryOrder": ["Software", "Hardware", "Game Dev"],
+  "focusAreas": [
+    {
+      "label": "Software",
+      "summary": "High-density observability tools, resilient web systems, and developer utilities."
+    },
+    {
+      "label": "Hardware",
+      "summary": "Dual-MCU embedded firmware, custom power PCBs, and wireless sensor telemetry."
+    },
+    {
+      "label": "Game Dev",
+      "summary": "Custom shader pipelines, real-time post-processing, and deterministic physics."
+    }
+  ]
 }
