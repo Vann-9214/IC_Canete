@@ -31,7 +31,7 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
       resumeUrl: "/resume.pdf",
       hasResumeFile: true,
       hasPortraitFile: false,
-      socials: [{ platform: "github", label: "GitHub", url: "https://github.com/ic-canete" }],
+      socials: [{ platform: "github", label: "GitHub", url: "https://github.com/IC_Canete" }],
     };
 
     it("renders a direct download link when hasResumeFile is true (FR-004)", () => {

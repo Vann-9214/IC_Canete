@@ -52,12 +52,12 @@ content/
     {
       "platform": "github",
       "label": "GitHub",
-      "url": "https://github.com/ic-canete"
+      "url": "https://github.com/IC_Canete"
     },
     {
       "platform": "linkedin",
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/ic-canete"
+      "url": "https://www.linkedin.com/in/IC_Canete"
     }
   ]
 }
@@ -205,7 +205,7 @@ links:
   - label: "Live Demo"
     url: "https://example.com/sentinel-demo"
   - label: "Source Repository"
-    url: "https://github.com/ic-canete/sentinel-console"
+    url: "https://github.com/IC_Canete/sentinel-console"
 downloads:
   - label: "Architecture Whitepaper (PDF)"
     fileUrl: "/downloads/sentinel-architecture.pdf"
