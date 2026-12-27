@@ -1,25 +1,35 @@
 {
-  "name": "Ivan Cañete",
+  "name": "Ivan Clement P. Cañete",
   "handle": "IC_Cañete",
-  "role": "Software Engineer · Game Developer · Hardware Builder",
-  "tagline": "I build resilient web systems, interactive game mechanics, and physical computing prototypes that bridge code and hardware.",
+  "role": "4th-Year Computer Engineering Student",
+  "tagline": "Graduating Computer Engineering student building software, hardware prototypes, and games — turning ideas into reality with open-source tools and AI.",
   "portraitUrl": "",
-  "portraitAlt": "Portrait of Ivan Cañete",
+  "portraitAlt": "Portrait of Ivan Clement P. Cañete",
   "aboutMe": [
-    "I am a multidisciplinary developer focused on turning complex technical problems into clean, reliable experiences across full-stack software, real-time game engines, and embedded hardware.",
-    "Whether architecting a Next.js web application, writing custom gameplay systems and shaders, or wiring microcontrollers to sensors, I care deeply about clarity, performance, and practical execution."
+    "I'm a 4th-year Computer Engineering student at Cebu Institute of Technology - University (CIT-U) with one semester left before graduating. I enjoy working across software, hardware, and game development — with most of my hands-on experience in software, followed by hardware and game dev.",
+    "I focus on coming up with practical ideas first, whether for a business concept or making development workflows easier, and then using open-source tools on GitHub and AI to accelerate the execution. AI is a tool to enhance my work — never a replacement for thinking."
   ],
   "resumeUrl": "/resume.pdf",
   "socials": [
     {
       "platform": "github",
       "label": "GitHub",
-      "url": "https://github.com/IC_Canete"
+      "url": "https://github.com/Vann-9214"
     },
     {
       "platform": "linkedin",
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/IC_Canete"
+      "url": "https://www.linkedin.com/in/ivan-canete/"
+    },
+    {
+      "platform": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/ivan.00001000"
+    },
+    {
+      "platform": "email",
+      "label": "Email",
+      "url": "mailto:caneteivan9214@gmail.com"
     }
   ]
 }

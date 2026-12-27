@@ -14,7 +14,7 @@ describe("Content Loader (lib/content.ts)", () => {
   describe("getProfile()", () => {
     it("returns profile data with identity, role, and socials", () => {
       const profile = getProfile();
-      expect(profile.name).toBe("Ivan Cañete");
+      expect(profile.name).toBe("Ivan Clement P. Cañete");
       expect(profile.handle).toBe("IC_Cañete");
       expect(profile.role).toBeDefined();
       expect(profile.tagline).toBeDefined();
