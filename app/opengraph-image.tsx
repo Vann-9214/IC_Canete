@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getProfile } from "@/lib/content";
 
-export const alt = "Ivan Cañete (ICCañete) — Portfolio";
+export const alt = "Ivan Cañete (IC_Cañete) — Portfolio";
 
 export const size = {
   width: 1200,
@@ -44,7 +44,7 @@ export default function Image() {
               letterSpacing: "0.08em",
             }}
           >
-            {profile.handle ? profile.handle.toUpperCase() : "ICCAÑETE"}
+            {profile.handle ? profile.handle.toUpperCase() : "IC_CAÑETE"}
           </div>
           <div
             style={{

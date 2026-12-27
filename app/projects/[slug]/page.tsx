@@ -36,7 +36,7 @@ export async function generateMetadata({
     title: project.title,
     description: project.shortDescription,
     openGraph: {
-      title: `${project.title} | ICCañete`,
+      title: `${project.title} | IC_Cañete`,
       description: project.shortDescription,
     },
   };

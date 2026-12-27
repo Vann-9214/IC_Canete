@@ -104,7 +104,7 @@ export async function POST(req: Request) {
   try {
     const resend = new Resend(apiKey);
     const fromAddress =
-      process.env.CONTACT_FROM_EMAIL ?? "ICCañete Portfolio <onboarding@resend.dev>";
+      process.env.CONTACT_FROM_EMAIL ?? "IC_Cañete Portfolio <onboarding@resend.dev>";
 
     const { error } = await resend.emails.send({
       from: fromAddress,

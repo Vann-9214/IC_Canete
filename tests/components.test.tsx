@@ -22,7 +22,7 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
   describe("HeroSection (Download CV fallback & Portrait frame)", () => {
     const baseProfile: ProfileData = {
       name: "Ivan Cañete",
-      handle: "ICCañete",
+      handle: "IC_Cañete",
       role: "Software Engineer",
       tagline: "Building cool things",
       portraitUrl: "",

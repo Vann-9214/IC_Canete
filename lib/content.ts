@@ -43,7 +43,7 @@ export function getProfile(): ProfileData {
   if (!fs.existsSync(filePath)) {
     return {
       name: "Ivan Cañete",
-      handle: "ICCañete",
+      handle: "IC_Cañete",
       role: "Software Engineer",
       tagline: "",
       portraitUrl: undefined,

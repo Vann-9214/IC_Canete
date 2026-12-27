@@ -90,7 +90,7 @@ function NavbarContent({
             className="font-mono text-base font-semibold tracking-tight text-text-primary hover:text-accent-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring rounded shrink-0"
             onClick={closeMenu}
           >
-            ICCañete
+            IC_Cañete
           </Link>
           {isProjectsRoute && (
             <Link
@@ -233,7 +233,7 @@ function NavbarFallback() {
           href="/"
           className="font-mono text-base font-semibold tracking-tight text-text-primary"
         >
-          ICCañete
+          IC_Cañete
         </Link>
       </div>
     </header>
