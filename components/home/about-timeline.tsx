@@ -2,10 +2,22 @@ import React from "react";
 import type { TimelineEntry } from "@/lib/types";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
 import { TimelineBadge } from "@/components/ui/timeline-badge";
+import { TimelineMediaGallery } from "@/components/home/timeline-media-gallery";
 
 interface AboutTimelineProps {
   aboutMe: string[];
   timeline: TimelineEntry[];
+}
+
+function formatTimelineDate(startDate: string, endDate?: string | null): string {
+  const trimmedEnd = endDate?.trim();
+  if (!trimmedEnd) {
+    return `${startDate} — Ongoing`;
+  }
+  if (trimmedEnd === startDate.trim()) {
+    return startDate;
+  }
+  return `${startDate} — ${trimmedEnd}`;
 }
 
 export function AboutTimeline({ aboutMe, timeline }: AboutTimelineProps) {
@@ -20,35 +32,56 @@ export function AboutTimeline({ aboutMe, timeline }: AboutTimelineProps) {
   const renderTimelineRail = () => (
     <div className="border-l-2 border-border-subtle pl-6 space-y-8 relative">
       {timeline.map((entry) => {
-        const displayEndDate =
-          entry.endDate && entry.endDate.trim().length > 0
-            ? entry.endDate
-            : "Ongoing";
+        const dateLabel = formatTimelineDate(entry.startDate, entry.endDate);
+        const isFeatured = Boolean(entry.featured);
 
         return (
           <div key={entry.id} className="relative group">
             {/* Timeline Rail Bullet Node */}
             <div
-              className="w-3 h-3 rounded-full bg-surface border-2 border-accent-primary absolute -left-[31px] top-1.5 transition-transform group-hover:scale-125"
+              className={`w-3 h-3 rounded-full border-2 border-accent-primary absolute -left-[31px] top-1.5 transition-transform group-hover:scale-125 motion-reduce:transition-none motion-reduce:transform-none ${
+                isFeatured ? "bg-accent-primary" : "bg-surface"
+              }`}
               aria-hidden="true"
             />
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <TimelineBadge type={entry.type} />
-              <span className="font-mono text-xs text-text-muted tabular-nums">
-                {entry.startDate} — {displayEndDate}
-              </span>
-            </div>
-            <h3 className="font-sans text-lg font-semibold text-text-primary text-balance">
-              {entry.title}
-            </h3>
-            <p className="font-sans text-sm font-medium text-text-secondary">
-              {entry.place}
-            </p>
-            {entry.description && (
-              <p className="font-sans text-sm leading-normal text-pretty text-text-secondary mt-1.5">
-                {entry.description}
+            <div
+              className={
+                isFeatured
+                  ? "rounded-2xl border border-border-subtle bg-surface p-5 shadow-xs"
+                  : ""
+              }
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <TimelineBadge type={entry.type} />
+                  {isFeatured && (
+                    <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-mono font-medium bg-muted text-text-secondary border border-border-subtle">
+                      Highlight
+                    </span>
+                  )}
+                </div>
+                <span className="font-mono text-xs text-text-muted tabular-nums">
+                  {dateLabel}
+                </span>
+              </div>
+              <h3 className="font-sans text-lg font-semibold text-text-primary text-balance">
+                {entry.title}
+              </h3>
+              <p className="font-sans text-sm font-medium text-text-secondary">
+                {entry.place}
               </p>
-            )}
+              {entry.description && (
+                <p className="font-sans text-sm leading-normal text-pretty text-text-secondary mt-1.5">
+                  {entry.description}
+                </p>
+              )}
+              {entry.media && entry.media.length > 0 && (
+                <TimelineMediaGallery
+                  media={entry.media}
+                  entryTitle={entry.title}
+                />
+              )}
+            </div>
           </div>
         );
       })}

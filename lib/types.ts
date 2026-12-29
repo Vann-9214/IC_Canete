@@ -21,6 +21,12 @@ export interface ProfileData extends Profile {
   hasPortraitFile: boolean;
 }
 
+export interface TimelineMedia {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface TimelineEntry {
   id: string;
   type: "work" | "school" | "career" | "certification" | "achievement";
@@ -30,6 +36,8 @@ export interface TimelineEntry {
   endDate?: string | null;
   description: string;
   order: number;
+  featured?: boolean;
+  media?: TimelineMedia[];
 }
 
 export interface TechStackItem {

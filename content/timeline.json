@@ -1,52 +1,111 @@
 [
   {
-    "id": "tl-1",
-    "type": "work",
-    "title": "Full-Stack & Creative Systems Developer",
-    "place": "Independent / Freelance",
-    "startDate": "2024",
-    "endDate": null,
-    "description": "Designing and shipping full-stack web applications, interactive prototypes, and custom hardware-software integrations for clients.",
-    "order": 1
-  },
-  {
-    "id": "tl-2",
-    "type": "career",
-    "title": "Interactive Systems & Creative Engineering Direction",
-    "place": "Independent Studio Practice",
-    "startDate": "2024",
-    "endDate": null,
-    "description": "Directing development of real-time simulation engines, graphics shaders, and physical computing interfaces.",
-    "order": 2
-  },
-  {
-    "id": "tl-3",
+    "id": "tl-gcash-imagnation-2026",
     "type": "achievement",
-    "title": "1st Place — Systems & Hardware Prototyping Showcase",
-    "place": "Regional Engineering Symposium",
-    "startDate": "2024",
-    "endDate": "2024",
-    "description": "Recognized for building a low-latency wireless telemetry bridge between an embedded sensor array and a browser dashboard.",
-    "order": 3
+    "title": "Top 10 Challenger Team — ImaGnation 2026: GCash Innovation Challenge",
+    "place": "GCash Office · Team BISQL",
+    "startDate": "Sep 2026",
+    "endDate": "Sep 2026",
+    "description": "Competed with Team BISQL in GCash ImaGnation 2026 (\"Negosyo Nation: Powering the Rise of Filipino Entrepreneurs\") from September 7–9, 2026, earning distinction among the Top 10 Challenger Teams. Learning from and competing alongside other student innovators lit up my drive to build innovative software applications that make a real difference for local communities in the Philippines.",
+    "order": 1,
+    "featured": true,
+    "media": [
+      {
+        "src": "/images/achievements/gcash-imagnation-stage-award.jpg",
+        "alt": "Team BISQL on stage holding Top 10 Challenger Team certificates with GCash executives at ImaGnation 2026",
+        "caption": "Team BISQL receiving Top 10 Challenger Team certificates on stage at GCash HQ"
+      },
+      {
+        "src": "/images/achievements/gcash-imagnation-certificate.jpg",
+        "alt": "GCash ImaGnation 2026 Certificate of Participation awarded to Ivan Clement P. Cañete for Top 10 Challenger Teams",
+        "caption": "Certificate of Participation — Top 10 Challenger Teams, ImaGnation 2026"
+      },
+      {
+        "src": "/images/achievements/gcash-imagnation-team-bisql.jpg",
+        "alt": "Team BISQL group portrait in front of the GCash ImaGnation 2026 backdrop",
+        "caption": "Team BISQL during Day 2 of GCash ImaGnation 2026"
+      },
+      {
+        "src": "/images/achievements/gcash-imagnation-mentoring.jpg",
+        "alt": "Team BISQL collaborating around laptops during Day 1 mentoring at GCash ImaGnation 2026",
+        "caption": "Day 1 collaboration and mentoring session"
+      },
+      {
+        "src": "/images/achievements/gcash-imagnation-kickoff.jpg",
+        "alt": "Team BISQL seated at their workstation with GCash ImaGnation welcome kits",
+        "caption": "Day 1 kickoff at the Team BISQL table"
+      },
+      {
+        "src": "/images/achievements/gcash-imagnation-finalists.jpg",
+        "alt": "Group photo of all Top 10 Challenger Teams and judges at GCash ImaGnation 2026",
+        "caption": "All Top 10 Challenger Teams and judges at the GCash Office"
+      }
+    ]
   },
   {
-    "id": "tl-4",
+    "id": "tl-innodata-internship-2026",
+    "type": "work",
+    "title": "InnoStart Internship Program",
+    "place": "Innodata Knowledge Services, Inc.",
+    "startDate": "Jun 2026",
+    "endDate": "Jul 2026",
+    "description": "Completed 240 internship hours in the InnoStart Internship Program representing Cebu Institute of Technology - University (CIT-U), gaining hands-on industry experience in a collaborative technology environment.",
+    "order": 2,
+    "media": [
+      {
+        "src": "/images/achievements/innodata-innostart-certificate.jpg",
+        "alt": "Certificate of Completion awarded to Ivan Clement Cañete for the InnoStart Internship Program at Innodata Knowledge Services, Inc.",
+        "caption": "Certificate of Completion — 240 internship hours (Jun 15 – Jul 31, 2026)"
+      }
+    ]
+  },
+  {
+    "id": "tl-aws-cloud-club-2026",
     "type": "certification",
-    "title": "Full-Stack Web Development Certification",
-    "place": "Zuitt Coding Bootcamp",
-    "startDate": "2023",
-    "endDate": "2024",
-    "description": "Completed intensive full-stack engineering training covering modern TypeScript, React, Next.js, REST APIs, and systems architecture.",
-    "order": 4
+    "title": "From Zero to Cloud: A Cloudling's First Flight",
+    "place": "AWS Cloud Club — CIT-U (WildQuacc)",
+    "startDate": "Jan 2026",
+    "endDate": "Jan 2026",
+    "description": "Completed the AWS Cloud Clubs technical session covering hands-on work with Amazon S3 and AWS Amplify alongside AWS Certification Pathways and cloud engineering careers.",
+    "order": 3,
+    "media": [
+      {
+        "src": "/images/achievements/aws-certificate.jpg",
+        "alt": "AWS Cloud Clubs CIT-U Certificate of Participation awarded to Ivan Clement P. Cañete for From Zero to Cloud",
+        "caption": "Certificate of Participation — AWS Cloud Clubs CIT-U (Jan 31, 2026)"
+      }
+    ]
   },
   {
-    "id": "tl-5",
+    "id": "tl-icpep-citu-2025",
+    "type": "achievement",
+    "title": "Design & Logistics Committee Member",
+    "place": "ICpEP.SE Region VII — CIT-U Chapter",
+    "startDate": "Sep 2025",
+    "endDate": "Sep 2025",
+    "description": "Awarded a Certificate of Appreciation by the Institute of Computer Engineers of the Philippines Student Edition (CIT-U Chapter) for coordinating design and logistics to deliver a smooth chapter event.",
+    "order": 4,
+    "media": [
+      {
+        "src": "/images/achievements/icpep-citu-certificate.jpg",
+        "alt": "ICpEP.SE Region VII CIT-U Chapter Certificate of Appreciation awarded to Ivan Clement P. Cañete",
+        "caption": "Certificate of Appreciation — Design & Logistics Committee (Sep 10, 2025)"
+      },
+      {
+        "src": "/images/achievements/icpep-citu-team.jpg",
+        "alt": "ICpEP.SE CIT-U Chapter members holding their Certificates of Appreciation at the CIT-U gymnasium",
+        "caption": "With the ICpEP.SE CIT-U Chapter team"
+      }
+    ]
+  },
+  {
+    "id": "tl-citu-bscpe",
     "type": "school",
-    "title": "B.S. in Computer Engineering / Computer Science",
-    "place": "University Program",
-    "startDate": "2021",
+    "title": "B.S. in Computer Engineering",
+    "place": "Cebu Institute of Technology - University (CIT-U)",
+    "startDate": "2022",
     "endDate": null,
-    "description": "Focused on software engineering, embedded microcontrollers, digital logic, and real-time computer graphics.",
+    "description": "4th-year Computer Engineering student focused on software engineering, embedded hardware prototyping, and game development.",
     "order": 5
   }
 ]

@@ -24,7 +24,7 @@ function TechItemTile({ item }: { item: TechStackItem }) {
           width={24}
           height={24}
           onError={() => setHasError(true)}
-          className="w-6 h-6 object-contain flex-shrink-0"
+          className="w-6 h-6 object-contain flex-shrink-0 dark:invert opacity-85"
         />
       )}
       <span className="text-sm font-medium text-text-primary truncate">

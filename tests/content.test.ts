@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   getProfile,
@@ -74,6 +76,23 @@ describe("Content Loader (lib/content.ts)", () => {
       ]);
       for (const entry of timeline) {
         expect(validTypes.has(entry.type)).toBe(true);
+      }
+    });
+
+    it("references existing public image files for any timeline media items", () => {
+      const timeline = getTimeline();
+      const mediaEntries = timeline.filter((e) => e.media && e.media.length > 0);
+      expect(mediaEntries.length).toBeGreaterThan(0);
+
+      for (const entry of mediaEntries) {
+        for (const item of entry.media!) {
+          const fullPath = path.join(
+            process.cwd(),
+            "public",
+            item.src.replace(/^\/+/, "")
+          );
+          expect(fs.existsSync(fullPath)).toBe(true);
+        }
       }
     });
   });

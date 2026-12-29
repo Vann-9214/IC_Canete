@@ -133,17 +133,20 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
-      {/* Honeypot field (hidden from assistive technologies and sighted users) */}
+      {/* Honeypot field (hidden from assistive technologies, sighted users, and browser autofill) */}
       <div className="sr-only" aria-hidden="true">
-        <label htmlFor="contact-website">Website</label>
+        <label htmlFor="contact-hp-field">Leave this field empty</label>
         <input
-          id="contact-website"
+          id="contact-hp-field"
           type="text"
-          name="website"
+          name="contact_hp_field"
           value={website}
           onChange={(e) => setWebsite(e.target.value)}
           tabIndex={-1}
-          autoComplete="off"
+          autoComplete="new-password"
+          data-lpignore="true"
+          data-1p-ignore="true"
+          data-form-type="other"
           className="sr-only"
         />
       </div>
@@ -270,7 +273,7 @@ export function ContactForm() {
               ? "border-status-error-text focus:border-status-error-text focus:ring-status-error-text"
               : "border-border-subtle focus:border-accent-primary focus:ring-focus-ring"
           }`}
-          placeholder="Tell me about your role, project, or question..."
+          placeholder="Tell me about your freelance project, collaboration idea, or role..."
         />
         {fieldErrors.message && (
           <p

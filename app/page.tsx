@@ -22,7 +22,7 @@ export default function Home() {
       <AboutTimeline aboutMe={profile.aboutMe ?? []} timeline={timeline} />
       <FeaturedProjects projects={featuredProjects} />
       <TechStackSection items={techStack} />
-      <ContactSection />
+      <ContactSection socials={profile.socials} />
     </>
   );
 }

@@ -130,6 +130,44 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
       expect(screen.getByText("Hackathon Winner")).toBeInTheDocument();
       expect(screen.queryByText("A short bio.")).not.toBeInTheDocument();
     });
+
+    it("renders featured highlight badge, single-date label, and interactive media lightbox", () => {
+      const featuredEntry: TimelineEntry[] = [
+        {
+          id: "tl-gcash",
+          type: "achievement",
+          title: "Top 10 Challenger Team — ImaGnation 2026",
+          place: "GCash Office · Team BISQL",
+          startDate: "Sep 2026",
+          endDate: "Sep 2026",
+          description: "Competed with Team BISQL.",
+          order: 1,
+          featured: true,
+          media: [
+            {
+              src: "/images/achievements/gcash-imagnation-certificate.jpg",
+              alt: "GCash certificate",
+              caption: "Certificate of Participation",
+            },
+          ],
+        },
+      ];
+
+      render(<AboutTimeline aboutMe={["Bio"]} timeline={featuredEntry} />);
+      expect(screen.getByText("Highlight")).toBeInTheDocument();
+      expect(screen.getByText("Sep 2026")).toBeInTheDocument();
+
+      const thumbBtn = screen.getByRole("button", {
+        name: /view certificate of participation/i,
+      });
+      fireEvent.click(thumbBtn);
+
+      const dialog = screen.getByRole("dialog");
+      expect(dialog).toBeInTheDocument();
+
+      fireEvent.keyDown(window, { key: "Escape" });
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
   });
 
   describe("Navbar (Route-aware Home vs Projects navigation)", () => {

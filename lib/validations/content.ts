@@ -18,6 +18,12 @@ export const profileSchema = z.object({
   socials: z.array(socialLinkSchema).default([]),
 });
 
+export const timelineMediaSchema = z.object({
+  src: z.string().min(1),
+  alt: z.string().min(1),
+  caption: z.string().optional(),
+});
+
 export const timelineEntrySchema = z.object({
   id: z.string().min(1, "ID is required"),
   type: z.enum(["work", "school", "career", "certification", "achievement"]),
@@ -31,6 +37,8 @@ export const timelineEntrySchema = z.object({
     .transform((val) => (val === "" || val === undefined ? null : val)),
   description: z.string().default(""),
   order: z.number().default(999),
+  featured: z.boolean().optional(),
+  media: z.array(timelineMediaSchema).optional(),
 });
 
 export const techStackItemSchema = z.object({
