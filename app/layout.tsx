@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { getProfile, getCategoriesWithProjects } from "@/lib/content";
+import { getProfile, getCategoriesWithProjects, getCertificates } from "@/lib/content";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,6 +43,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const projectCategories = getCategoriesWithProjects().map((c) => c.category);
+  const certificateCategories = Array.from(
+    new Set(
+      getCertificates()
+        .map((c) => c.category?.trim())
+        .filter((c): c is string => Boolean(c && c.length > 0))
+    )
+  );
 
   return (
     <html
@@ -50,7 +57,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-canvas text-text-primary font-sans antialiased selection:bg-accent-primary selection:text-accent-on-primary">
-        <Navbar projectCategories={projectCategories} />
+        <Navbar
+          projectCategories={projectCategories}
+          certificateCategories={certificateCategories}
+        />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

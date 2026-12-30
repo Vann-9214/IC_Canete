@@ -29,7 +29,7 @@ export function ProjectGallery({
               <ImageWithFallback
                 src={image.src}
                 alt={image.alt || `${projectTitle} picture ${index + 1}`}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
             </div>
             {image.caption && image.caption.trim().length > 0 && (

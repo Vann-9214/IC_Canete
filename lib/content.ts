@@ -5,6 +5,7 @@ import { z } from "zod";
 import type {
   ProfileData,
   TimelineEntry,
+  Certificate,
   TechStackItem,
   ProjectsIntro,
   Project,
@@ -13,6 +14,7 @@ import type {
 import {
   profileSchema,
   timelineEntrySchema,
+  certificateSchema,
   techStackItemSchema,
   projectsIntroSchema,
   projectFrontmatterSchema,
@@ -83,6 +85,18 @@ export function getTimeline(): TimelineEntry[] {
   return parsed.sort((a, b) => a.order - b.order);
 }
 
+export function getCertificates(): Certificate[] {
+  const filePath = path.join(CONTENT_DIR, "certificates.json");
+  if (!fs.existsSync(filePath)) {
+    return [];
+  }
+
+  const raw = fs.readFileSync(filePath, "utf8");
+  const parsed = z.array(certificateSchema).parse(JSON.parse(raw));
+
+  return parsed.sort((a, b) => a.order - b.order);
+}
+
 export function getTechStack(): TechStackItem[] {
   const filePath = path.join(CONTENT_DIR, "tech-stack.json");
   if (!fs.existsSync(filePath)) {
@@ -124,6 +138,10 @@ function parseProjectFile(filePath: string, slug: string): Project {
     (d) => d.label?.trim().length > 0 && d.fileUrl?.trim().length > 0
   );
 
+  const videos = frontmatter.videos.filter(
+    (v) => v.src?.trim().length > 0
+  );
+
   return {
     slug,
     title: frontmatter.title,
@@ -133,6 +151,7 @@ function parseProjectFile(filePath: string, slug: string): Project {
     isBestInCategory: frontmatter.isBestInCategory,
     order: frontmatter.order,
     images: frontmatter.images,
+    videos,
     links,
     downloads,
     fullDetails: content,

@@ -1,0 +1,41 @@
+---
+title: "Autonomous Line-Following Robot"
+shortDescription: "An Arduino Uno autonomous 2WD line-following robot using a 5-channel IR reflectance sensor array and L298N dual H-bridge motor control to navigate sharp S-curves and hairpin tracks."
+category: "Hardware"
+isFeatured: false
+isBestInCategory: true
+order: 5
+images:
+  - src: "/images/projects/line-follower-top.jpg"
+    alt: "Top view of the Arduino Uno autonomous line-following robot chassis with dual 18650 battery pack and wiring"
+    caption: "2WD acrylic chassis mounting the Arduino Uno, dual 18650 Li-Ion power pack, and rocker switch."
+  - src: "/images/projects/line-follower-driver.jpg"
+    alt: "Close-up of the L298N dual H-bridge motor driver module and Arduino Uno control wiring"
+    caption: "L298N dual H-bridge motor driver wired to the Arduino Uno PWM and direction pins."
+  - src: "/images/projects/line-follower-sensors.jpg"
+    alt: "Underside view showing the 5-channel IR line-tracking sensor array, dual geared DC motors, and rear caster wheel"
+    caption: "Underside layout showing the 5-channel IR reflectance sensor array, dual TT geared motors, and swivel caster."
+videos:
+  - src: "/videos/projects/line-follower-run.mp4"
+    title: "Autonomous Line-Following Robot Track Run"
+    caption: "Full autonomous run navigating tight S-curves, 90-degree corners, and hairpin turns on the competition track."
+links: []
+downloads: []
+---
+
+## Overview
+
+Built as a hands-on Computer Engineering embedded robotics project, this **Autonomous Line-Following Robot** tracks high-contrast courses independently without external remote control. Using a front-mounted **5-channel infrared reflectance sensor array** paired with an **Arduino Uno** and an **L298N dual H-bridge motor driver**, the robot continuously reads line position errors and adjusts left/right wheel speeds via PWM to clear tight S-curves, 90-degree bends, and sharp hairpins cleanly.
+
+## Hardware Architecture
+
+- **Microcontroller:** Arduino Uno (ATmega328P) running real-time sensor polling and differential wheel-speed control.
+- **Line Sensing:** 5-channel IR reflectance array mounted flush along the front underside for wider lateral detection across abrupt corners and intersections.
+- **Actuation & Motor Control:** Dual yellow TT geared DC motors with rubber traction wheels driven through an **L298N dual H-bridge** module using independent PWM speed control and directional braking.
+- **Power & Chassis:** Clear acrylic 2WD chassis with rear swivel caster, powered by a dual 18650 Li-Ion battery pack and inline rocker power switch.
+
+## Engineering Highlights
+
+- **Differential Speed & Sharp-Turn Recovery:** Outer IR channels trigger aggressive counter-steering when encountering tight hairpins so the chassis pivots smoothly back onto the line without overshooting.
+- **Balanced Weight Distribution:** Mounted the 18650 battery pack toward the rear over the caster while keeping the 5-sensor bar low and forward for consistent IR reflectance readings and reliable wheel traction.
+- **Full-Track Endurance Validation:** Verified on a multi-turn competition course, completing a full autonomous lap cleanly from start to finish (see the demo video below).

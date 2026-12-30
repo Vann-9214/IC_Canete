@@ -1,0 +1,45 @@
+---
+title: "SnapWorth"
+shortDescription: "Mobile-first AI valuation and peer-to-peer marketplace platform that estimates what your belongings are worth from a photo — built with Expo, React Native, and Supabase."
+category: "Software"
+isFeatured: true
+isBestInCategory: true
+order: 1
+images:
+  - src: "/images/projects/snapworth-main.svg"
+    alt: "SnapWorth mobile-first AI valuation card and community pricing feed preview"
+    caption: "Core photo-to-valuation loop with private history, community voting feed, and marketplace flow."
+  - src: "/images/projects/snapworth-architecture.svg"
+    alt: "SnapWorth layered monorepo and Supabase plus AI adapter architecture diagram"
+    caption: "Strict unidirectional monorepo architecture spanning Expo Web, iOS/Android, Supabase RLS, and swappable AI adapters."
+links:
+  - label: "GitHub Repository"
+    url: "https://github.com/clark2405/SnapWorth"
+downloads: []
+---
+
+## Overview
+
+**SnapWorth** answers a simple everyday question: *snap a photo of something you own and find out what it's worth.* From there, users stay in full control — keep the estimate in a private valuation history, post it to the community feed for pricing feedback (*Too Low*, *Just Right*, or *Too High*), or confirm their own asking price to list it on a peer-to-peer marketplace with real-time buyer–seller chat.
+
+Built as a cross-platform team project (where I serve as **Team Leader, Full Stack Developer, and Project Manager**), SnapWorth runs on **iOS, Android, and Web** from a single strict-TypeScript Expo monorepo backed by **Supabase**.
+
+## My Role & Contributions
+
+- **Team Leadership & Architecture**: Led project scheduling, milestone scoping, workspace topology, and strict layer boundaries across `Frontend/web`, `Frontend/mobile`, `Frontend/shared`, and `Backend/`.
+- **Full-Stack & Environment Engineering**: Oversaw end-to-end integration planning, dependency pinning (`save-exact`), CI quality checks (typecheck, ESLint, Jest, fast-check property tests, Playwright), and deployment architecture.
+
+## Technical Highlights
+
+- **Single Codebase Across Platforms**: Uses Expo Router + `react-native-web` with shared design tokens, domain types, services, and ports in `@snapworth/shared`.
+- **Resilient Photo-to-Estimate Pipeline**: `ItemService` persists the item before requesting an AI valuation from the `estimate-price` Supabase Edge Function (Google Gemini), ensuring network failures never lose a captured photo.
+- **Swappable AI & Fail-Closed Moderation**: Pricing and content moderation are isolated behind `PricingAdapter` and `ModerationAdapter` interfaces, with fail-closed moderation on feed comments and replies before content appears publicly.
+- **On-Device iOS Intelligence**: Includes a native `snap-sense` module using Apple Vision for pre-upload photo quality checks (blur, lighting, barcode/label reading) and Apple Intelligence for instant on-device first impressions.
+- **Database-Enforced Privacy**: Access control for private histories and buyer–seller chats lives directly in PostgreSQL Row-Level Security (RLS) policies rather than trusting client checks.
+
+## Tech Stack
+
+- **Frontend:** Expo (React Native + `react-native-web`), Expo Router, TypeScript (strict), NativeWind, Reanimated
+- **Backend & Data:** Supabase (Auth, PostgreSQL with RLS, Edge Functions)
+- **AI & Native:** Google Gemini (`estimate-price`), OpenAI Moderation (`moderate-content`), Apple Vision & Foundation Models
+- **Quality & Testing:** Jest, React Native Testing Library, `fast-check` property tests, Playwright

@@ -3,11 +3,13 @@ import {
   getTimeline,
   getFeaturedProjects,
   getTechStack,
+  getCertificates,
 } from "@/lib/content";
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutTimeline } from "@/components/home/about-timeline";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { TechStackSection } from "@/components/home/tech-stack-section";
+import { CertificatesShowcase } from "@/components/home/certificates-showcase";
 import { ContactSection } from "@/components/home/contact-section";
 
 export default function Home() {
@@ -15,6 +17,7 @@ export default function Home() {
   const timeline = getTimeline();
   const featuredProjects = getFeaturedProjects();
   const techStack = getTechStack();
+  const certificates = getCertificates();
 
   return (
     <>
@@ -22,6 +25,7 @@ export default function Home() {
       <AboutTimeline aboutMe={profile.aboutMe ?? []} timeline={timeline} />
       <FeaturedProjects projects={featuredProjects} />
       <TechStackSection items={techStack} />
+      <CertificatesShowcase certificates={certificates} />
       <ContactSection socials={profile.socials} />
     </>
   );

@@ -1,0 +1,43 @@
+---
+title: "Printonomi — Self-Service Campus Printing Kiosk"
+shortDescription: "Offline-first Raspberry Pi self-service campus printing kiosk pairing an adaptive student web portal, a loopback-isolated touchscreen POS, and a FastAPI + SQLite WAL backend."
+category: "Software"
+isFeatured: true
+isBestInCategory: false
+order: 3
+images:
+  - src: "/images/projects/printonomi-kiosk-pos.webp"
+    alt: "Printonomi live Kiosk POS Touchscreen Preview displaying active print job Q-104, storage chute pickups, and Walk-In Coin Payment Terminal"
+    caption: "Live Kiosk POS Touchscreen Preview with real-time sheet dispensing, storage chute status, and masked 6-character PIN coin terminal."
+  - src: "/images/projects/printonomi-landing.webp"
+    alt: "Printonomi Self-Service A4 Kiosk and Web Studio sign-in screen in Cloud Portfolio Demo Mode"
+    caption: "Customer & Guest Walk-In entry screen running in Cloud Portfolio Demo Mode with live shop rates and instant Student/Operator demos."
+  - src: "/images/projects/printonomi-live-queue.webp"
+    alt: "Printonomi privacy-first Public Live Queue board showing sanitized Queue IDs and sheet counts under RA 10173"
+    caption: "Sanitized Public Live Queue board showing queue positions and pickup chutes without exposing student names or PINs."
+links:
+  - label: "Live Demo"
+    url: "https://printonomi.vercel.app"
+  - label: "GitHub Repository"
+    url: "https://github.com/Vann-9214/Printonomi"
+downloads: []
+---
+
+## Overview
+
+**Printonomi** is an offline-first, Raspberry Pi–powered self-service campus printing kiosk designed for local university environments where reliable internet cannot be assumed. Students connect directly to the kiosk's `Printonomi-Kiosk` Wi-Fi hotspot, receive an automatic captive portal popup, upload and preview their PDFs with transparent per-page pricing, and claim their prints at the physical touchscreen terminal using coins or e-wallet checkout.
+
+To make the system easy to explore without physical hardware, Printonomi also compiles into a standalone **Cloud Portfolio Demo Mode** (`VITE_DEMO_MODE=true`) that simulates the Raspberry Pi server entirely in the browser.
+
+## Technical Highlights
+
+- **Adaptive Customer & Operator Web UI (`/web-ui`)**: Built with React 19, TypeScript, Vite, Tailwind CSS v4, and `pdfjs-dist` for client-side PDF rendering, per-page B&W vs. Color cost calculation, walk-in coin tickets (with 2-minute countdowns), and separated private **My Jobs** vs. sanitized public **Live Queue** views.
+- **Loopback-Isolated Kiosk POS (`/kiosk-ui`)**: A widescreen touchscreen terminal bound strictly to loopback (`127.0.0.1`) featuring a 31-key masked PIN pad and coin-slot release flow so untrusted Wi-Fi clients can never access kiosk controls directly.
+- **Authoritative FastAPI + SQLite WAL Server (`/backend`)**: Coordinates print jobs, pricing rules, operator controls, and queue state with Write-Ahead Logging for safe concurrent local reads/writes.
+- **Turnkey Raspberry Pi Provisioning**: Includes automated scripts (`deploy/raspberry-pi/`) for Wi-Fi hotspot configuration, captive portal redirection, Nginx reverse proxying, and `systemd` service orchestration, backed by shared 3-layer CSS design tokens and TypeScript DTO contracts.
+
+## Tech Stack
+
+- **Web & Kiosk UI:** React 19, TypeScript, Vite, Tailwind CSS v4, `pdfjs-dist`, Vitest
+- **Backend:** Python, FastAPI, Uvicorn, SQLite (WAL mode)
+- **Edge & Deployment:** Raspberry Pi OS, Wi-Fi Hotspot + Captive Portal, Nginx, systemd, Vercel (Cloud Demo Mode)

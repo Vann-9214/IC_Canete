@@ -40,6 +40,18 @@ export interface TimelineEntry {
   media?: TimelineMedia[];
 }
 
+export interface Certificate {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  category: string;
+  summary?: string;
+  imageSrc: string;
+  imageAlt: string;
+  order: number;
+}
+
 export interface TechStackItem {
   name: string;
   icon?: string;
@@ -66,6 +78,13 @@ export interface ProjectImage {
   caption?: string;
 }
 
+export interface ProjectVideo {
+  src: string;
+  title?: string;
+  caption?: string;
+  poster?: string;
+}
+
 export interface ProjectLink {
   label: string;
   url: string;
@@ -86,6 +105,7 @@ export interface Project {
   isBestInCategory?: boolean;
   order?: number;
   images?: ProjectImage[];
+  videos?: ProjectVideo[];
   links?: ProjectLink[];
   downloads?: ProjectDownload[];
   fullDetails?: string;

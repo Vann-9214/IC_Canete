@@ -107,7 +107,25 @@ const mdxComponents = {
   ),
 };
 
-export default async function ProjectDetailPage({ params }: PageProps) {
+function ProjectDetailSkeleton() {
+  return (
+    <div className="space-y-8 animate-pulse" aria-busy="true" aria-label="Loading project">
+      <div className="space-y-3">
+        <div className="h-6 w-24 rounded-full bg-muted" />
+        <div className="h-11 w-2/3 rounded-lg bg-muted" />
+        <div className="h-6 w-full max-w-[68ch] rounded-lg bg-muted" />
+      </div>
+      <div className="aspect-video w-full rounded-[20px] bg-muted border border-border-subtle" />
+      <div className="space-y-3 max-w-[68ch]">
+        <div className="h-6 w-48 rounded bg-muted" />
+        <div className="h-4 w-full rounded bg-muted" />
+        <div className="h-4 w-5/6 rounded bg-muted" />
+      </div>
+    </div>
+  );
+}
+
+async function ProjectDetailContent({ params }: PageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
 
@@ -121,6 +139,131 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const hasDownloads =
     Array.isArray(project.downloads) && project.downloads.length > 0;
 
+  return (
+    <>
+      {/* Category & Title */}
+      <div className="space-y-3">
+        <div>
+          <CategoryBadge category={project.category} />
+        </div>
+        <h1 className="font-sans text-3xl md:text-5xl font-bold tracking-tight text-balance text-text-primary">
+          {project.title}
+        </h1>
+        <p className="font-sans text-base md:text-lg leading-relaxed text-pretty text-text-secondary max-w-[68ch]">
+          {project.shortDescription}
+        </p>
+      </div>
+
+      {/* Links & Downloads Bar */}
+      {(hasLinks || hasDownloads) && (
+        <div className="flex flex-wrap items-center gap-3 pt-6 pb-2">
+          {hasLinks &&
+            project.links!.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] text-sm font-medium border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-strong text-text-primary transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer"
+              >
+                <span>{link.label}</span>
+                <ExternalLink
+                  size={14}
+                  className="text-text-muted"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+
+          {hasLinks && hasDownloads && (
+            <span
+              className="hidden sm:inline-block w-px h-6 bg-border-subtle mx-1"
+              aria-hidden="true"
+            />
+          )}
+
+          {hasDownloads &&
+            project.downloads!.map((download) => (
+              <a
+                key={download.fileUrl}
+                href={download.fileUrl}
+                download
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] text-sm font-medium border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-strong text-text-primary transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer"
+              >
+                <Download
+                  size={14}
+                  className="text-accent-primary"
+                  aria-hidden="true"
+                />
+                <span>{download.label}</span>
+                {download.fileSize && (
+                  <span className="text-xs font-mono text-text-muted">
+                    ({download.fileSize})
+                  </span>
+                )}
+              </a>
+            ))}
+        </div>
+      )}
+
+      {/* Primary Hero Image */}
+      <div className="aspect-video w-full rounded-[20px] overflow-hidden bg-muted relative border border-border-subtle my-8 shadow-card">
+        <ImageWithFallback
+          src={mainImage?.src}
+          alt={mainImage?.alt || project.title}
+          className="w-full h-full object-contain"
+        />
+      </div>
+
+      {/* MDX Full Details */}
+      <div className="max-w-[68ch]">
+        <MDXRemote
+          source={project.fullDetails || ""}
+          components={mdxComponents}
+        />
+      </div>
+
+      {/* Demo Videos */}
+      {project.videos && project.videos.length > 0 && (
+        <section className="mt-12 pt-12 border-t border-border-subtle">
+          <h2 className="font-sans text-xl md:text-2xl font-semibold tracking-tight text-balance text-text-primary mb-6">
+            Demo Video
+          </h2>
+          <div className="grid grid-cols-1 gap-6">
+            {project.videos.map((video, index) => (
+              <figure key={video.src || index} className="flex flex-col gap-2">
+                <div className="w-full max-w-2xl rounded-xl overflow-hidden bg-black border border-border-subtle shadow-card">
+                  <video
+                    src={video.src}
+                    poster={video.poster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={video.title || `${project.title} demo video`}
+                    className="w-full max-h-[540px] object-contain"
+                  />
+                </div>
+                {video.caption && video.caption.trim().length > 0 && (
+                  <figcaption className="text-xs font-mono text-text-muted">
+                    {video.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Project Gallery */}
+      <ProjectGallery
+        images={project.images}
+        projectTitle={project.title}
+      />
+    </>
+  );
+}
+
+export default function ProjectDetailPage({ params }: PageProps) {
   return (
     <main className="py-14 md:py-20 min-h-screen">
       <article className="mx-auto max-w-[1120px] px-4 sm:px-6 md:px-8">
@@ -141,93 +284,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </Suspense>
         </div>
 
-        {/* Category & Title */}
-        <div className="space-y-3">
-          <div>
-            <CategoryBadge category={project.category} />
-          </div>
-          <h1 className="font-sans text-3xl md:text-5xl font-bold tracking-tight text-balance text-text-primary">
-            {project.title}
-          </h1>
-          <p className="font-sans text-base md:text-lg leading-relaxed text-pretty text-text-secondary max-w-[68ch]">
-            {project.shortDescription}
-          </p>
-        </div>
-
-        {/* Links & Downloads Bar */}
-        {(hasLinks || hasDownloads) && (
-          <div className="flex flex-wrap items-center gap-3 pt-6 pb-2">
-            {hasLinks &&
-              project.links!.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] text-sm font-medium border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-strong text-text-primary transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer"
-                >
-                  <span>{link.label}</span>
-                  <ExternalLink
-                    size={14}
-                    className="text-text-muted"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
-
-            {hasLinks && hasDownloads && (
-              <span
-                className="hidden sm:inline-block w-px h-6 bg-border-subtle mx-1"
-                aria-hidden="true"
-              />
-            )}
-
-            {hasDownloads &&
-              project.downloads!.map((download) => (
-                <a
-                  key={download.fileUrl}
-                  href={download.fileUrl}
-                  download
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[10px] text-sm font-medium border border-border-subtle bg-surface hover:bg-surface-hover hover:border-border-strong text-text-primary transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring cursor-pointer"
-                >
-                  <Download
-                    size={14}
-                    className="text-accent-primary"
-                    aria-hidden="true"
-                  />
-                  <span>{download.label}</span>
-                  {download.fileSize && (
-                    <span className="text-xs font-mono text-text-muted">
-                      ({download.fileSize})
-                    </span>
-                  )}
-                </a>
-              ))}
-          </div>
-        )}
-
-        {/* Primary Hero Image */}
-        <div className="aspect-video w-full rounded-[20px] overflow-hidden bg-muted relative border border-border-subtle my-8 shadow-card">
-          <ImageWithFallback
-            src={mainImage?.src}
-            alt={mainImage?.alt || project.title}
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        {/* MDX Full Details */}
-        <div className="max-w-[68ch]">
-          <MDXRemote
-            source={project.fullDetails || ""}
-            components={mdxComponents}
-          />
-        </div>
-
-        {/* Project Gallery */}
-        <ProjectGallery
-          images={project.images}
-          projectTitle={project.title}
-        />
+        <Suspense fallback={<ProjectDetailSkeleton />}>
+          <ProjectDetailContent params={params} />
+        </Suspense>
       </article>
     </main>
   );

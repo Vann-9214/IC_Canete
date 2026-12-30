@@ -5,27 +5,30 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ArrowLeft, Menu, X } from "lucide-react";
 
-const DEFAULT_PROJECT_CATEGORIES = ["Software", "Hardware", "Game Dev"];
+const DEFAULT_PROJECT_CATEGORIES = ["Software", "Hardware"];
 
 const HOME_NAV_LINKS = [
   { label: "About", href: "/#about" },
   { label: "Projects", href: "/#projects" },
   { label: "Tech Stack", href: "/#tech-stack" },
+  { label: "Certificates", href: "/#certificates" },
   { label: "Contact", href: "/#contact" },
 ];
 
 export interface NavbarProps {
   projectCategories?: string[];
+  certificateCategories?: string[];
 }
 
 interface NavItem {
   label: string;
   href: string;
   isActive?: boolean;
-  isPrimaryCta?: boolean;
 }
 
-function buildProjectsNavItems(
+function buildCategoryNavItems(
+  rootLabel: string,
+  rootHref: string,
   categories: string[],
   activeCategoryParam: string | null
 ): NavItem[] {
@@ -35,13 +38,13 @@ function buildProjectsNavItems(
 
   return [
     {
-      label: "Projects",
-      href: "/projects",
+      label: rootLabel,
+      href: rootHref,
       isActive: matchedCategory === null,
     },
     ...categories.map((category) => ({
       label: category,
-      href: `/projects?category=${encodeURIComponent(category)}`,
+      href: `${rootHref}?category=${encodeURIComponent(category)}`,
       isActive: matchedCategory === category,
     })),
   ];
@@ -49,6 +52,7 @@ function buildProjectsNavItems(
 
 function NavbarContent({
   projectCategories = DEFAULT_PROJECT_CATEGORIES,
+  certificateCategories = [],
 }: NavbarProps) {
   const pathname = usePathname() ?? "/";
   const searchParams = useSearchParams();
@@ -56,6 +60,9 @@ function NavbarContent({
 
   const isProjectsRoute =
     pathname === "/projects" || pathname.startsWith("/projects/");
+  const isCertificatesRoute =
+    pathname === "/certificates" || pathname.startsWith("/certificates/");
+  const isArchiveRoute = isProjectsRoute || isCertificatesRoute;
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -74,10 +81,23 @@ function NavbarContent({
   const activeCategoryParam =
     searchParams?.get("category") ?? searchParams?.get("from") ?? null;
 
-  const projectNavItems = buildProjectsNavItems(
-    projectCategories,
-    activeCategoryParam
-  );
+  const archiveNavItems = isCertificatesRoute
+    ? buildCategoryNavItems(
+        "All Certificates",
+        "/certificates",
+        certificateCategories,
+        activeCategoryParam
+      )
+    : buildCategoryNavItems(
+        "Projects",
+        "/projects",
+        projectCategories,
+        activeCategoryParam
+      );
+
+  const archiveNavLabel = isCertificatesRoute
+    ? "Certificates Navigation"
+    : "Projects Navigation";
 
   const closeMenu = () => setIsOpen(false);
 
@@ -92,7 +112,7 @@ function NavbarContent({
           >
             IC_Cañete
           </Link>
-          {isProjectsRoute && (
+          {isArchiveRoute && (
             <Link
               href="/"
               onClick={closeMenu}
@@ -105,12 +125,12 @@ function NavbarContent({
         </div>
 
         {/* Desktop Nav */}
-        {isProjectsRoute ? (
+        {isArchiveRoute ? (
           <nav
             className="hidden md:flex items-center gap-1.5"
-            aria-label="Projects Navigation"
+            aria-label={archiveNavLabel}
           >
-            {projectNavItems.map((item) => (
+            {archiveNavItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -127,7 +147,7 @@ function NavbarContent({
           </nav>
         ) : (
           <nav
-            className="hidden md:flex items-center gap-6"
+            className="hidden md:flex items-center gap-5"
             aria-label="Main Navigation"
           >
             {HOME_NAV_LINKS.map((link) => (
@@ -139,12 +159,20 @@ function NavbarContent({
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/projects"
-              className="text-sm font-mono font-medium px-3 py-1.5 rounded-[10px] bg-muted text-text-primary border border-border-subtle hover:border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-            >
-              All Projects →
-            </Link>
+            <div className="flex items-center gap-2 pl-1">
+              <Link
+                href="/certificates"
+                className="text-sm font-mono font-medium px-3 py-1.5 rounded-[10px] bg-surface text-text-secondary border border-border-subtle hover:text-text-primary hover:border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+              >
+                Certificates →
+              </Link>
+              <Link
+                href="/projects"
+                className="text-sm font-mono font-medium px-3 py-1.5 rounded-[10px] bg-muted text-text-primary border border-border-subtle hover:border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+              >
+                All Projects →
+              </Link>
+            </div>
           </nav>
         )}
 
@@ -171,7 +199,7 @@ function NavbarContent({
           id="mobile-nav-menu"
           className="md:hidden bg-surface border-b border-border-subtle p-4 flex flex-col gap-2 transition-all duration-160 ease-out"
         >
-          {isProjectsRoute ? (
+          {isArchiveRoute ? (
             <>
               <Link
                 href="/"
@@ -182,7 +210,7 @@ function NavbarContent({
                 <span>Home</span>
               </Link>
               <div className="border-t border-border-subtle my-1" />
-              {projectNavItems.map((item) => (
+              {archiveNavItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -210,13 +238,22 @@ function NavbarContent({
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/projects"
-                onClick={closeMenu}
-                className="mt-2 px-3 py-2.5 rounded-[10px] text-sm font-mono font-medium text-center bg-muted text-text-primary border border-border-subtle hover:border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-              >
-                All Projects →
-              </Link>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Link
+                  href="/certificates"
+                  onClick={closeMenu}
+                  className="px-3 py-2.5 rounded-[10px] text-sm font-mono font-medium text-center bg-surface text-text-secondary border border-border-subtle hover:text-text-primary hover:border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                >
+                  Certificates →
+                </Link>
+                <Link
+                  href="/projects"
+                  onClick={closeMenu}
+                  className="px-3 py-2.5 rounded-[10px] text-sm font-mono font-medium text-center bg-muted text-text-primary border border-border-subtle hover:border-border-strong hover:bg-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                >
+                  All Projects →
+                </Link>
+              </div>
             </>
           )}
         </div>

@@ -4,6 +4,7 @@ import { describe, it, expect } from "vitest";
 import {
   getProfile,
   getTimeline,
+  getCertificates,
   getTechStack,
   getProjectsIntro,
   getAllProjects,
@@ -44,6 +45,8 @@ describe("Content Loader (lib/content.ts)", () => {
       expect(typeof profile.hasPortraitFile).toBe("boolean");
       if (!profile.portraitUrl || profile.portraitUrl.trim().length === 0) {
         expect(profile.hasPortraitFile).toBe(false);
+      } else {
+        expect(profile.hasPortraitFile).toBe(true);
       }
     });
   });
@@ -93,6 +96,29 @@ describe("Content Loader (lib/content.ts)", () => {
           );
           expect(fs.existsSync(fullPath)).toBe(true);
         }
+      }
+    });
+  });
+
+  describe("getCertificates()", () => {
+    it("returns ordered certificates with existing public image assets", () => {
+      const certs = getCertificates();
+      expect(Array.isArray(certs)).toBe(true);
+      expect(certs.length).toBeGreaterThanOrEqual(4);
+
+      for (let i = 1; i < certs.length; i++) {
+        expect(certs[i].order).toBeGreaterThanOrEqual(certs[i - 1].order);
+      }
+
+      for (const cert of certs) {
+        expect(cert.title.trim().length).toBeGreaterThan(0);
+        expect(cert.issuer.trim().length).toBeGreaterThan(0);
+        const fullPath = path.join(
+          process.cwd(),
+          "public",
+          cert.imageSrc.replace(/^\/+/, "")
+        );
+        expect(fs.existsSync(fullPath)).toBe(true);
       }
     });
   });
@@ -186,10 +212,61 @@ describe("Content Loader (lib/content.ts)", () => {
 
   describe("getProjectBySlug(slug)", () => {
     it("returns project with full MDX details when slug exists", () => {
-      const project = getProjectBySlug("sentinel-cloud-observability");
+      const project = getProjectBySlug("snapworth");
       expect(project).not.toBeNull();
-      expect(project!.title).toBe("Sentinel Telemetry & Incident Console");
+      expect(project!.title).toBe("SnapWorth");
       expect(project!.fullDetails).toContain("## Overview");
+    });
+
+    it("loads all four pinned Software projects with valid public image assets", () => {
+      const expectedSlugs = [
+        "snapworth",
+        "ibooktrack-ui",
+        "printonomi",
+        "ic-trove",
+      ];
+
+      for (const slug of expectedSlugs) {
+        const project = getProjectBySlug(slug);
+        expect(project).not.toBeNull();
+        expect(project!.category).toBe("Software");
+        expect(project!.images?.length).toBeGreaterThan(0);
+
+        for (const image of project!.images ?? []) {
+          const fullPath = path.join(
+            process.cwd(),
+            "public",
+            image.src.replace(/^\/+/, "")
+          );
+          expect(fs.existsSync(fullPath)).toBe(true);
+        }
+      }
+    });
+
+    it("loads the Hardware project with valid images and video assets", () => {
+      const project = getProjectBySlug("autonomous-line-follower");
+      expect(project).not.toBeNull();
+      expect(project!.category).toBe("Hardware");
+      expect(project!.images?.length).toBeGreaterThanOrEqual(3);
+      expect(project!.videos?.length).toBeGreaterThanOrEqual(1);
+
+      for (const image of project!.images ?? []) {
+        const fullPath = path.join(
+          process.cwd(),
+          "public",
+          image.src.replace(/^\/+/, "")
+        );
+        expect(fs.existsSync(fullPath)).toBe(true);
+      }
+
+      for (const video of project!.videos ?? []) {
+        const fullPath = path.join(
+          process.cwd(),
+          "public",
+          video.src.replace(/^\/+/, "")
+        );
+        expect(fs.existsSync(fullPath)).toBe(true);
+      }
     });
 
     it("returns null when project slug does not exist (FR-017, SC-003)", () => {

@@ -50,9 +50,11 @@ developer.
 ## Architecture & Data Constraints
 
 - **Site Structure**: The portfolio MUST stay scoped to the `Home` page (`Hero`, `About Me` with
-  unified timeline, `Featured Projects`, `Tech Stack`, `Contact Me`), the `All Projects` page
-  (`Projects Hero`, `Category Tabs`, `Project Cards`), `Project Detail` pages (with a 404 fallback
-  linking back to `All Projects`), and a responsive site-wide `Navigation Bar`.
+  unified IRL timeline, `Featured Projects`, `Tech Stack`, `Certificates`, `Contact Me`), the
+  `All Projects` page (`Projects Hero`, `Category Tabs`, `Project Cards`), `Project Detail` pages
+  (with a 404 fallback linking back to `All Projects`), the `All Certificates` page (`/certificates`
+  with category tabs, search, and full-resolution preview), and a responsive site-wide
+  `Navigation Bar`.
 - **Contact Form Flow**: The contact form MUST validate required fields (`name`, `email`,
   `message`), email format, message length limits, duplicate submissions, and spam before invoking
   the Next.js API route and Resend. Failed requests MUST report an error without losing the
@@ -79,4 +81,8 @@ semantic version:
 All specifications, implementation plans, tasks, and code changes MUST verify compliance with this
 constitution.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-11 | **Last Amended**: 2026-11-11
+**Version**: 1.2.0 | **Ratified**: 2026-11-11 | **Last Amended**: 2026-12-30
+
+### Sync Impact Report (v1.2.0)
+- **Changed**: Added dedicated `All Certificates` archive page (`/certificates`) mirroring the `/projects` route-aware navbar and category-tab experience, with Home Section `04` serving as a preview linking to `/certificates`.
+- **Affected Artifacts**: `app/certificates/page.tsx`, `components/certificates/certificates-browser.tsx`, `components/home/certificates-showcase.tsx`, `components/layout/navbar.tsx`, `app/layout.tsx`, `app/sitemap.ts`.

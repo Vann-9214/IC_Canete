@@ -18,7 +18,7 @@ export function ContactSection({ socials = [] }: ContactSectionProps) {
   const directLinks = socials.filter((item) => item.url.trim().length > 0);
 
   return (
-    <SectionWrapper id="contact" index="04" title="Contact Me">
+    <SectionWrapper id="contact" index="05" title="Contact Me">
       <div className="rounded-2xl bg-surface border border-border-subtle p-6 md:p-8 shadow-card">
         <div className="mb-6 space-y-4">
           <div className="space-y-1.5">

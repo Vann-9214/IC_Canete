@@ -3,10 +3,12 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { HeroSection } from "@/components/home/hero-section";
 import { AboutTimeline } from "@/components/home/about-timeline";
+import { CertificatesShowcase } from "@/components/home/certificates-showcase";
+import { CertificatesBrowser } from "@/components/certificates/certificates-browser";
 import { ProjectsBrowser } from "@/components/projects/projects-browser";
 import { Navbar } from "@/components/layout/navbar";
 import { ContactForm } from "@/components/home/contact-form";
-import type { ProfileData, TimelineEntry, CategoryWithProjects, ProjectsIntro } from "@/lib/types";
+import type { ProfileData, TimelineEntry, Certificate, CategoryWithProjects, ProjectsIntro } from "@/lib/types";
 
 let mockPathname = "/";
 let mockSearchParams = new URLSearchParams();
@@ -170,6 +172,73 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
     });
   });
 
+  describe("CertificatesShowcase & CertificatesBrowser", () => {
+    const sampleCerts: Certificate[] = [
+      {
+        id: "c-1",
+        title: "Top 10 Challenger Team — ImaGnation 2026",
+        issuer: "GCash",
+        date: "Sep 9, 2026",
+        category: "Competition",
+        summary: "Top 10 distinction",
+        imageSrc: "/images/achievements/gcash-imagnation-certificate.jpg",
+        imageAlt: "GCash certificate",
+        order: 1,
+      },
+      {
+        id: "c-2",
+        title: "From Zero to Cloud",
+        issuer: "AWS Cloud Club — CIT-U",
+        date: "Jan 31, 2026",
+        category: "Cloud",
+        summary: "AWS S3 and Amplify meetup",
+        imageSrc: "/images/achievements/aws-certificate.jpg",
+        imageAlt: "AWS certificate",
+        order: 2,
+      },
+    ];
+
+    beforeEach(() => {
+      mockPathname = "/certificates";
+      mockSearchParams = new URLSearchParams();
+    });
+
+    it("returns null on Home preview when certificates list is empty", () => {
+      const { container } = render(<CertificatesShowcase certificates={[]} />);
+      expect(container.firstChild).toBeNull();
+    });
+
+    it("renders Home preview with link to /certificates and interactive lightbox", () => {
+      render(<CertificatesShowcase certificates={sampleCerts} />);
+      expect(screen.getByRole("link", { name: /see all certificates/i })).toHaveAttribute(
+        "href",
+        "/certificates"
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: /view certificate: from zero to cloud/i }));
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+      fireEvent.keyDown(window, { key: "Escape" });
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("renders CertificatesBrowser overview with live search and category param filtering", () => {
+      const { rerender } = render(<CertificatesBrowser certificates={sampleCerts} />);
+      expect(screen.getByRole("heading", { name: "All Certificates" })).toBeInTheDocument();
+      expect(screen.getByText("Top 10 Challenger Team — ImaGnation 2026")).toBeInTheDocument();
+
+      fireEvent.change(screen.getByRole("searchbox", { name: /search certificates/i }), {
+        target: { value: "AWS" },
+      });
+      expect(screen.queryByText("Top 10 Challenger Team — ImaGnation 2026")).not.toBeInTheDocument();
+      expect(screen.getByText("From Zero to Cloud")).toBeInTheDocument();
+
+      mockSearchParams = new URLSearchParams("category=Cloud");
+      rerender(<CertificatesBrowser certificates={sampleCerts} />);
+      expect(screen.getByRole("heading", { name: "Cloud Certificates" })).toBeInTheDocument();
+    });
+  });
+
   describe("Navbar (Route-aware Home vs Projects navigation)", () => {
     beforeEach(() => {
       mockPathname = "/";
@@ -179,6 +248,7 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
     it("renders Home links on '/'", () => {
       render(<Navbar projectCategories={["Software", "Hardware", "Game Dev"]} />);
       expect(screen.getByRole("link", { name: "About" })).toHaveAttribute("href", "/#about");
+      expect(screen.getByRole("link", { name: "Certificates" })).toHaveAttribute("href", "/#certificates");
       expect(screen.getByRole("link", { name: "All Projects →" })).toHaveAttribute("href", "/projects");
       expect(screen.queryByRole("link", { name: "Hardware" })).not.toBeInTheDocument();
     });
@@ -202,6 +272,24 @@ describe("Component Tests & Edge-Case Fallbacks", () => {
 
       expect(screen.getByRole("link", { name: "Hardware" })).toHaveAttribute("aria-current", "page");
       expect(screen.getByRole("link", { name: "Projects" })).not.toHaveAttribute("aria-current");
+    });
+
+    it("switches to Home, All Certificates, and category tabs on '/certificates'", () => {
+      mockPathname = "/certificates";
+      mockSearchParams = new URLSearchParams("category=Cloud");
+      render(
+        <Navbar
+          projectCategories={["Software", "Hardware"]}
+          certificateCategories={["Competition", "Internship", "Cloud", "Leadership"]}
+        />
+      );
+
+      expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+      expect(screen.getByRole("link", { name: "All Certificates" })).toHaveAttribute(
+        "href",
+        "/certificates"
+      );
+      expect(screen.getByRole("link", { name: "Cloud" })).toHaveAttribute("aria-current", "page");
     });
   });
 

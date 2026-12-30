@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="sw-bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220" />
+      <stop offset="100%" stop-color="#111C2E" />
+    </linearGradient>
+    <linearGradient id="sw-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sw-bg)" />
+  <!-- Subtle grid dots -->
+  <rect x="44" y="44" width="1192" height="632" rx="22" fill="#0F172A" stroke="#1E293B" stroke-width="2" />
+
+  <!-- Top bar -->
+  <rect x="76" y="76" width="1128" height="54" rx="12" fill="#162136" stroke="#24324B" stroke-width="1.5" />
+  <circle cx="110" cy="103" r="9" fill="#38BDF8" />
+  <text x="132" y="109" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="20" font-weight="700">SnapWorth</text>
+  <text x="256" y="108" fill="#64748B" font-family="monospace" font-size="14">Expo · React Native · Supabase · Gemini AI</text>
+  <rect x="1010" y="88" width="174" height="30" rx="15" fill="#1E3A5F" stroke="#38BDF8" stroke-opacity="0.5" />
+  <text x="1032" y="108" fill="#7DD3FC" font-family="monospace" font-size="13">iOS · Android · Web</text>
+
+  <!-- Left Mobile Device Frame -->
+  <rect x="92" y="158" width="320" height="486" rx="30" fill="#0B1220" stroke="#334155" stroke-width="2.5" />
+  <rect x="212" y="172" width="80" height="8" rx="4" fill="#1E293B" />
+  <!-- Camera Item Preview -->
+  <rect x="114" y="198" width="276" height="190" rx="16" fill="#162136" stroke="#2A3A57" stroke-width="1.5" />
+  <!-- Camera viewfinder corners -->
+  <path d="M138 228 V214 H152 M366 228 V214 H352 M138 358 V372 H152 M366 358 V372 H352" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+  <!-- Stylized camera / item icon -->
+  <rect x="206" y="256" width="92" height="68" rx="12" fill="#1E293B" stroke="#7DD3FC" stroke-width="2" />
+  <circle cx="252" cy="290" r="18" stroke="#38BDF8" stroke-width="2.5" />
+  <circle cx="252" cy="290" r="6" fill="#38BDF8" />
+  <text x="172" y="352" fill="#94A3B8" font-family="monospace" font-size="12">AI VISION ESTIMATE READY</text>
+
+  <!-- Kraft Valuation Price Tag -->
+  <rect x="114" y="406" width="276" height="114" rx="16" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="2" />
+  <text x="134" y="434" fill="#FCD34D" font-family="monospace" font-size="12" font-weight="700">ESTIMATED MARKET VALUE</text>
+  <text x="134" y="476" fill="#F8FAFC" font-family="monospace" font-size="30" font-weight="700">₱4,200 – ₱5,100</text>
+  <text x="134" y="502" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Saved to private History · Confidence: High</text>
+
+  <!-- Bottom Action Pills on phone -->
+  <rect x="114" y="538" width="132" height="40" rx="10" fill="#2563EB" />
+  <text x="136" y="563" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Post to Feed</text>
+  <rect x="258" y="538" width="132" height="40" rx="10" fill="#162136" stroke="#334155" stroke-width="1.5" />
+  <text x="282" y="563" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="13" font-weight="600">List for Sale</text>
+  <text x="174" y="612" fill="#64748B" font-family="monospace" font-size="12">or Keep Private</text>
+
+  <!-- Right Panel: Core Loop + Community Feed + Marketplace -->
+  <rect x="448" y="158" width="756" height="222" rx="18" fill="#131E33" stroke="#24324B" stroke-width="1.5" />
+  <text x="480" y="196" fill="#94A3B8" font-family="monospace" font-size="13" font-weight="700">COMMUNITY VALUATION FEED</text>
+  <text x="480" y="226" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Does this AI estimate look fair?</text>
+  <text x="480" y="252" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="14">One vote per user · Fail-closed AI comment moderation via Supabase Edge Functions</text>
+
+  <!-- Vote Bars -->
+  <rect x="480" y="278" width="214" height="72" rx="12" fill="#0F172A" stroke="#1E293B" />
+  <text x="500" y="305" fill="#94A3B8" font-family="monospace" font-size="12">TOO LOW</text>
+  <text x="500" y="335" fill="#F87171" font-family="monospace" font-size="24" font-weight="700">12%</text>
+
+  <rect x="716" y="278" width="214" height="72" rx="12" fill="#0F2622" stroke="#10B981" stroke-opacity="0.55" />
+  <text x="736" y="305" fill="#6EE7B7" font-family="monospace" font-size="12">JUST RIGHT</text>
+  <text x="736" y="335" fill="#34D399" font-family="monospace" font-size="24" font-weight="700">76%</text>
+
+  <rect x="952" y="278" width="214" height="72" rx="12" fill="#0F172A" stroke="#1E293B" />
+  <text x="972" y="305" fill="#94A3B8" font-family="monospace" font-size="12">TOO HIGH</text>
+  <text x="972" y="335" fill="#FBBF24" font-family="monospace" font-size="24" font-weight="700">12%</text>
+
+  <!-- Bottom Right Cards: Core Product Loop -->
+  <rect x="448" y="406" width="236" height="238" rx="16" fill="#131E33" stroke="#24324B" stroke-width="1.5" />
+  <text x="472" y="444" fill="#38BDF8" font-family="monospace" font-size="13" font-weight="700">01 / SNAP &amp; CHECK</text>
+  <text x="472" y="482" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="18" font-weight="700">On-Device Vision</text>
+  <text x="472" y="514" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Apple Vision validates photo</text>
+  <text x="472" y="534" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">clarity, barcodes, and labels</text>
+  <text x="472" y="554" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">before cloud upload.</text>
+  <rect x="472" y="586" width="146" height="28" rx="8" fill="#1E293B" />
+  <text x="486" y="605" fill="#7DD3FC" font-family="monospace" font-size="12">snap-sense module</text>
+
+  <rect x="708" y="406" width="236" height="238" rx="16" fill="#131E33" stroke="#24324B" stroke-width="1.5" />
+  <text x="732" y="444" fill="#A78BFA" font-family="monospace" font-size="13" font-weight="700">02 / ESTIMATE</text>
+  <text x="732" y="482" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Gemini Pricing API</text>
+  <text x="732" y="514" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Swappable PricingAdapter</text>
+  <text x="732" y="534" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">returns valuation range and</text>
+  <text x="732" y="554" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">never loses stored photos.</text>
+  <rect x="732" y="586" width="150" height="28" rx="8" fill="#1E293B" />
+  <text x="746" y="605" fill="#C4B5FD" font-family="monospace" font-size="12">estimate-price fn</text>
+
+  <rect x="968" y="406" width="236" height="238" rx="16" fill="#131E33" stroke="#24324B" stroke-width="1.5" />
+  <text x="992" y="444" fill="#34D399" font-family="monospace" font-size="13" font-weight="700">03 / DECIDE</text>
+  <text x="992" y="482" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="18" font-weight="700">Private or Market</text>
+  <text x="992" y="514" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">Keep private via Postgres</text>
+  <text x="992" y="534" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">RLS, ask the feed, or list</text>
+  <text x="992" y="554" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="13">for peer-to-peer chat.</text>
+  <rect x="992" y="586" width="146" height="28" rx="8" fill="#1E293B" />
+  <text x="1008" y="605" fill="#6EE7B7" font-family="monospace" font-size="12">Supabase + RLS</text>
+</svg>

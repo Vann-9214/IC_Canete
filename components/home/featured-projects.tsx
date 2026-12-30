@@ -31,7 +31,11 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
       action={headerAction}
     >
       {hasProjects ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 ${
+            projects.length === 4 ? "" : "lg:grid-cols-3"
+          } gap-6`}
+        >
           {projects.map((project, idx) => (
             <Reveal key={project.slug} delayMs={Math.min(idx * 80, 240)}>
               <ProjectCard project={project} />

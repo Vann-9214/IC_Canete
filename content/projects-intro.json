@@ -1,21 +1,17 @@
 {
-  "eyebrow": "Engineering & Creative Archive",
+  "eyebrow": "Engineering Archive",
   "headline": "All Projects",
-  "explanation": "Browse my work across software engineering, hardware prototyping, and game development. Each project write-up documents the system architecture, engineering trade-offs, live links, and downloadable technical notes.",
-  "secondaryDetails": "Start with the highlighted flagship builds below, or switch directly to Software, Hardware, or Game Dev in the navigation bar above.",
-  "categoryOrder": ["Software", "Hardware", "Game Dev"],
+  "explanation": "Browse my work across software engineering and hardware prototyping. Each project write-up documents the system architecture, engineering trade-offs, live demos, and real build media.",
+  "secondaryDetails": "Start with the highlighted flagship builds below, or switch directly to Software or Hardware in the navigation bar above.",
+  "categoryOrder": ["Software", "Hardware"],
   "focusAreas": [
     {
       "label": "Software",
-      "summary": "High-density observability tools, resilient web systems, and developer utilities."
+      "summary": "Cross-platform mobile & web apps, enterprise warehouse management systems, offline-first kiosk platforms, and curated developer directories."
     },
     {
       "label": "Hardware",
-      "summary": "Dual-MCU embedded firmware, custom power PCBs, and wireless sensor telemetry."
-    },
-    {
-      "label": "Game Dev",
-      "summary": "Custom shader pipelines, real-time post-processing, and deterministic physics."
+      "summary": "Embedded microcontroller robotics, 5-channel IR line sensing, PWM motor control, and physical prototyping."
     }
   ]
 }

@@ -29,13 +29,19 @@ export function ImageWithFallback({
     );
   }
 
+  const hasObjectFit = /\bobject-(contain|cover|fill|none|scale-down)\b/.test(
+    className
+  );
+
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt={alt}
       onError={() => setHasError(true)}
-      className={`outline-1 -outline-offset-1 outline-image-outline object-cover ${className}`}
+      className={`outline-1 -outline-offset-1 outline-image-outline ${
+        hasObjectFit ? "" : "object-cover "
+      }${className}`}
     />
   );
 }

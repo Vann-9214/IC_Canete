@@ -41,6 +41,18 @@ export const timelineEntrySchema = z.object({
   media: z.array(timelineMediaSchema).optional(),
 });
 
+export const certificateSchema = z.object({
+  id: z.string().min(1, "ID is required"),
+  title: z.string().min(1, "Title is required"),
+  issuer: z.string().min(1, "Issuer is required"),
+  date: z.string().min(1, "Date is required"),
+  category: z.string().min(1, "Category is required"),
+  summary: z.string().optional(),
+  imageSrc: z.string().min(1, "Image source is required"),
+  imageAlt: z.string().min(1, "Image alt text is required"),
+  order: z.number().default(999),
+});
+
 export const techStackItemSchema = z.object({
   name: z.string().min(1, "Name is required"),
   icon: z.string().optional(),
@@ -67,6 +79,13 @@ export const projectImageSchema = z.object({
   caption: z.string().optional(),
 });
 
+export const projectVideoSchema = z.object({
+  src: z.string().min(1),
+  title: z.string().optional(),
+  caption: z.string().optional(),
+  poster: z.string().optional(),
+});
+
 export const projectLinkSchema = z.object({
   label: z.string(),
   url: z.string(),
@@ -86,6 +105,7 @@ export const projectFrontmatterSchema = z.object({
   isBestInCategory: z.boolean().default(false),
   order: z.number().default(999),
   images: z.array(projectImageSchema).default([]),
+  videos: z.array(projectVideoSchema).default([]),
   links: z.array(projectLinkSchema).default([]),
   downloads: z.array(projectDownloadSchema).default([]),
 });

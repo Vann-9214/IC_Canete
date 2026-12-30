@@ -1,0 +1,68 @@
+---
+title: "iBookTrack — Warehouse Management System"
+shortDescription: "Unified physical-to-digital Warehouse Management System (WMS) and Executive Dashboard built and redesigned during my Innodata OJT internship to track books across an 8-stage digitization pipeline."
+category: "Software"
+isFeatured: true
+isBestInCategory: false
+order: 2
+images:
+  - src: "/images/projects/ibooktrack-v2-dashboard.webp"
+    alt: "iBookTrack V2 redesigned Control Hub dashboard with Mustang and Jaguar brand switcher and live pipeline status"
+    caption: "After (V2 Production Redesign): Redesigned Control Hub with Mustang/Jaguar brand switching, live KPI cards, and real-time pipeline health."
+  - src: "/images/projects/ibooktrack-v1-dashboard.webp"
+    alt: "iBookTrack V1 initial Command Center prototype before the UI and workflow redesign"
+    caption: "Before (V1 Initial Prototype): Early Command Center layout prior to our visual hierarchy, brand-switching, and workflow overhaul."
+  - src: "/images/projects/ibooktrack-v2-station-monitor.webp"
+    alt: "iBookTrack V2 Station Monitor showing active, delayed, and idle boxes across all seven warehouse stages"
+    caption: "After (V2 Station Monitor): Live stage health indicators (Active, Delayed >24h, Idle) and filterable Box Pipeline Tracker."
+  - src: "/images/projects/ibooktrack-v1-station-checkpoint.webp"
+    alt: "iBookTrack V1 early Station Checkpoint Monitor with manual box queues"
+    caption: "Before (V1 Station Checkpoints): Earlier card-list checkpoint screen before consolidating real-time bottleneck detection."
+  - src: "/images/projects/ibooktrack-v2-inventory.webp"
+    alt: "iBookTrack V2 Inventory screen comparing Warehouse Scans side-by-side against Inventory Scans"
+    caption: "V2 Inventory Verification: Side-by-side Warehouse vs. Inventory barcode reconciliation with mismatch and QA flagging."
+  - src: "/images/projects/ibooktrack-v2-storage-locator.webp"
+    alt: "iBookTrack V2 interactive Storage Locator rack matrix and slot assignment modal"
+    caption: "V2 Storage Locator: Interactive rack-and-level capacity grid with one-click box assignment and ISBN lookup."
+  - src: "/images/projects/ibooktrack-v2-transmission.webp"
+    alt: "iBookTrack V2 Transmission Monitor displaying Simflex WMS scan progress and pass rate"
+    caption: "V2 Transmission Monitor: Live Simflex WMS stage tracking (Scanning, Validation, PDF Conversion, Preval, Archive) and pass-rate metrics."
+links:
+  - label: "GitHub Repository"
+    url: "https://github.com/Vann-9214/iBookTrack-UI"
+downloads: []
+---
+
+## Overview
+
+**iBookTrack** is a full-stack Warehouse Management System (WMS) and Executive Dashboard built during my **InnoStart OJT Internship at Innodata Knowledge Services, Inc.** to synchronize physical book digitization operations with real-time backend tracking.
+
+Previously, warehouse teams relied on manual Excel sheets for tracking lots and QA defects—leading to misplaced books, slow audits, and limited operational visibility. iBookTrack replaces those spreadsheets with an auditable **8-stage pipeline** (*Warehouse → Inventory → Cut → Endorsement QA → Scan → Transmit → Storage*) enforced by digital station handshakes.
+
+## UI & Workflow Overhaul (Before → After)
+
+Rather than stopping at our first working prototype, we iterated directly on operator feedback and redesigned the entire interface from V1 into V2 to cut friction on the warehouse floor:
+
+- **Command Center → Control Hub (V1 → V2):** Upgraded the flat initial dashboard into a high-contrast Control Hub with dedicated **Mustang / Jaguar** brand switching, clearer KPI hierarchy, live WIP book tracking, and instant stage-level status (`Received`, `Completed`, `Sent`).
+- **Station Checkpoints → Station Monitor (V1 → V2):** Replaced dense manual card columns with an at-a-glance visual pipeline that flags **Active**, **Delayed (> 24h)**, and **Idle** stages alongside a searchable **Box Pipeline Tracker**.
+- **Side-by-Side Reconciliation & Discrepancy Guard:** Redesigned Warehouse Receiving, Inventory, and Endorsement QA so operators scan ISBNs side-by-side against prior station logs, automatically catching mismatches and logging missing or damaged books before boxes advance.
+- **Interactive Storage Locator & Transmission Telemetry:** Added a visual rack/level capacity matrix with modal slot assignment, live Simflex WMS transmission stage tracking, and a dedicated **Non-Processable** analytics view replacing manual QA spreadsheets.
+
+## My Role & Contributions
+
+- **Full Stack Developer & Project Manager**: Coordinated delivery across a 4-developer OJT engineering team, owning system architecture, UI/UX iteration, and cross-layer feature integration.
+- **Supabase → Vanilla PostgreSQL Migration**: Led the backend migration off managed Supabase onto standalone Vanilla PostgreSQL with sequential SQL migrations, repository-layer SQL queries, and clean connection management.
+- **Authentication & Security**: Designed and implemented custom JWT authentication with refresh flows, role-guarded routes, and station-level access control.
+
+## Technical Highlights
+
+- **Real-Time Executive Dashboard**: Surfaces active lots, daily digitization output, pipeline transitions, transmission status, and QA flags via Express REST endpoints and Server-Sent Events (SSE).
+- **Chain-of-Custody Station Handshakes**: Enforces sequential station checkpoints with barcode/QR scanning, session bulk-save, and resume/cancel workflows so books cannot silently disappear between stations.
+- **Integrated QA Remark Portal**: Allows inspectors to flag physical issues (torn pages, watermarks, cutoff text, inventory mismatches) directly against database records rather than scattered Excel logs.
+- **External Enterprise Sync**: Integrates with **iLMS** book metadata lookup and **Simflex WMS** APIs alongside the interactive warehouse storage bin locator.
+
+## Tech Stack
+
+- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS v4, shadcn/ui
+- **Backend:** Node.js, Express 4 (Controllers → Services → Repositories), Server-Sent Events (SSE)
+- **Database & Auth:** Vanilla PostgreSQL, sequential SQL migrations, Custom JWT Authentication

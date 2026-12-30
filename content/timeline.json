@@ -16,11 +16,6 @@
         "caption": "Team BISQL receiving Top 10 Challenger Team certificates on stage at GCash HQ"
       },
       {
-        "src": "/images/achievements/gcash-imagnation-certificate.jpg",
-        "alt": "GCash ImaGnation 2026 Certificate of Participation awarded to Ivan Clement P. Cañete for Top 10 Challenger Teams",
-        "caption": "Certificate of Participation — Top 10 Challenger Teams, ImaGnation 2026"
-      },
-      {
         "src": "/images/achievements/gcash-imagnation-team-bisql.jpg",
         "alt": "Team BISQL group portrait in front of the GCash ImaGnation 2026 backdrop",
         "caption": "Team BISQL during Day 2 of GCash ImaGnation 2026"
@@ -49,30 +44,18 @@
     "place": "Innodata Knowledge Services, Inc.",
     "startDate": "Jun 2026",
     "endDate": "Jul 2026",
-    "description": "Completed 240 internship hours in the InnoStart Internship Program representing Cebu Institute of Technology - University (CIT-U), gaining hands-on industry experience in a collaborative technology environment.",
+    "description": "Completed 240 internship hours in the InnoStart Internship Program representing Cebu Institute of Technology - University (CIT-U), where I led full-stack development, UI/UX redesign, and backend PostgreSQL migration for the iBookTrack Warehouse Management System.",
     "order": 2,
     "media": [
       {
-        "src": "/images/achievements/innodata-innostart-certificate.jpg",
-        "alt": "Certificate of Completion awarded to Ivan Clement Cañete for the InnoStart Internship Program at Innodata Knowledge Services, Inc.",
-        "caption": "Certificate of Completion — 240 internship hours (Jun 15 – Jul 31, 2026)"
-      }
-    ]
-  },
-  {
-    "id": "tl-aws-cloud-club-2026",
-    "type": "certification",
-    "title": "From Zero to Cloud: A Cloudling's First Flight",
-    "place": "AWS Cloud Club — CIT-U (WildQuacc)",
-    "startDate": "Jan 2026",
-    "endDate": "Jan 2026",
-    "description": "Completed the AWS Cloud Clubs technical session covering hands-on work with Amazon S3 and AWS Amplify alongside AWS Certification Pathways and cloud engineering careers.",
-    "order": 3,
-    "media": [
+        "src": "/images/achievements/innodata-ojt-team.jpg",
+        "alt": "Ivan Clement Cañete with fellow CIT-U Computer Engineering OJT interns at the Innodata office",
+        "caption": "With fellow CIT-U OJT interns at the Innodata office"
+      },
       {
-        "src": "/images/achievements/aws-certificate.jpg",
-        "alt": "AWS Cloud Clubs CIT-U Certificate of Participation awarded to Ivan Clement P. Cañete for From Zero to Cloud",
-        "caption": "Certificate of Participation — AWS Cloud Clubs CIT-U (Jan 31, 2026)"
+        "src": "/images/achievements/innodata-ojt-2.jpg",
+        "alt": "Interns attending an orientation and tech session inside the Innodata Knowledge Services auditorium",
+        "caption": "Innodata Knowledge Services auditorium session during the InnoStart Internship Program"
       }
     ]
   },
@@ -83,18 +66,13 @@
     "place": "ICpEP.SE Region VII — CIT-U Chapter",
     "startDate": "Sep 2025",
     "endDate": "Sep 2025",
-    "description": "Awarded a Certificate of Appreciation by the Institute of Computer Engineers of the Philippines Student Edition (CIT-U Chapter) for coordinating design and logistics to deliver a smooth chapter event.",
-    "order": 4,
+    "description": "Served on the Design and Logistics Committee for the Institute of Computer Engineers of the Philippines Student Edition (CIT-U Chapter), coordinating event materials and logistics.",
+    "order": 3,
     "media": [
-      {
-        "src": "/images/achievements/icpep-citu-certificate.jpg",
-        "alt": "ICpEP.SE Region VII CIT-U Chapter Certificate of Appreciation awarded to Ivan Clement P. Cañete",
-        "caption": "Certificate of Appreciation — Design & Logistics Committee (Sep 10, 2025)"
-      },
       {
         "src": "/images/achievements/icpep-citu-team.jpg",
         "alt": "ICpEP.SE CIT-U Chapter members holding their Certificates of Appreciation at the CIT-U gymnasium",
-        "caption": "With the ICpEP.SE CIT-U Chapter team"
+        "caption": "With the ICpEP.SE CIT-U Chapter team at the CIT-U gymnasium"
       }
     ]
   },
@@ -106,6 +84,6 @@
     "startDate": "2022",
     "endDate": null,
     "description": "4th-year Computer Engineering student focused on software engineering, embedded hardware prototyping, and game development.",
-    "order": 5
+    "order": 4
   }
 ]

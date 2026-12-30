@@ -1,0 +1,41 @@
+---
+title: "IC-Trove"
+shortDescription: "Curated, zero-database discovery platform for standout open-source repositories and developer websites, powered by automated GitHub Actions star syncing and Next.js."
+category: "Software"
+isFeatured: true
+isBestInCategory: false
+order: 4
+images:
+  - src: "/images/projects/ic-trove-open-source.webp"
+    alt: "IC-Trove Open Source directory showing 82 curated GitHub repositories with tag filters, search, and preview cards"
+    caption: "Live Open Source archive synced from GitHub stars with instant search, tag pills, and ratings."
+  - src: "/images/projects/ic-trove-home.webp"
+    alt: "IC-Trove home page introducing the curated open source and websites archive with Surprise Me discovery"
+    caption: "Minimalist editorial landing page with zero ads, zero accounts, and Surprise Me discovery."
+  - src: "/images/projects/ic-trove-websites.webp"
+    alt: "IC-Trove Websites collection featuring hand-picked web utilities and developer references"
+    caption: "Hand-picked Websites directory with multi-tag filtering and clean card previews."
+links:
+  - label: "Live Site"
+    url: "https://ic-trove.vercel.app"
+  - label: "GitHub Repository"
+    url: "https://github.com/Vann-9214/IC-Trove"
+downloads: []
+---
+
+## Overview
+
+**IC-Trove** is a fast, curated discovery hub I built to organize and share my favorite **open-source repositories** and **useful websites** in one searchable place. Instead of maintaining a database or CMS, the repository itself acts as the structured data store—automatically kept fresh via GitHub Actions and deployed statically on Vercel.
+
+## Technical Highlights
+
+- **Automated GitHub Star Sync (`scripts/sync-stars.ts`)**: A scheduled GitHub Actions workflow fetches starred repositories with retry/backoff logic, downloads repository OpenGraph preview images, and validates every downloaded file using **magic-byte inspection** (`matchesImageMagicBytes`) before committing clean metadata updates.
+- **Strict Build-Time Data Validation (`scripts/validate-data.ts`)**: Enforces URL validity, calendar date integrity, and local image asset presence across `data/open-source.json` and `data/websites.json`, verified by Vitest test suites.
+- **Fast Client Discovery & URL-Synced Overlays**: Supports instant search, tag filtering, sorting, a **"Surprise Me"** randomizer, touch-swipeable image galleries, and History API–synced detail overlays so individual items remain directly shareable by URL.
+- **Community Suggestions**: Integrates a lightweight suggestion form (powered by Web3Forms) so visitors can recommend open-source projects or tools to feature.
+
+## Tech Stack
+
+- **Framework:** Next.js, React, TypeScript, Tailwind CSS
+- **Automation & Quality:** GitHub Actions, custom TypeScript sync/validation scripts, Vitest
+- **Hosting & Forms:** Vercel, Web3Forms

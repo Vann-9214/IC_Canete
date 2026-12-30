@@ -75,7 +75,7 @@ export function TimelineMediaGallery({
             <ImageWithFallback
               src={item.src}
               alt={item.alt}
-              className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover/thumb:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
+              className="h-full w-full object-cover object-top transition-transform duration-200 ease-out group-hover/thumb:scale-[1.03] motion-reduce:transition-none motion-reduce:transform-none"
             />
           </button>
         ))}
